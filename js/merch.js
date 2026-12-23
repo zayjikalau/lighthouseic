@@ -1,6 +1,6 @@
 (function(){
 /* Isi produk di sini. price: angka rupiah (mis. 150000), null = belum ada harga. photos: ['data:image/...'] , kosong = logo. */
-var MERCH=[{"id": "jersey", "name": "Jersey LIGHTHOUSE 2019", "price": 759000, "cat": "Apparel", "desc": "Collared jersey in cream, black and grey.\nFront: logo, LIGHTHOUSE lettering and \"A light that shines through the darkness\".\nBack: name and number.\n\nImages are mockups; the actual product may differ slightly.", "photos": ["assets/images/image-166.webp", "assets/images/image-167.webp", "assets/images/image-168.webp", "assets/images/image-169.webp"], "lead": "Collared jersey with the logo and LIGHTHOUSE lettering, plus name and number on the back.", "color": "Cream / Black / Grey"}, {"id": "jacket", "name": "Track Jacket LIGHTHOUSE", "price": 1099000, "cat": "Apparel", "color": "Black / White", "lead": "Zip-up track jacket with the logo on the chest and LIGHTHOUSE lettering on the back.", "desc": "Black zip-up jacket with white piping, ribbed collar, cuffs and hem.\nFront: logo and two side pockets.\nBack: LIGHTHOUSE lettering.\n\nImages are mockups; the actual product may differ slightly.", "photos": ["assets/images/image-170.webp", "assets/images/image-171.webp"]}, {"id": "lanyard", "name": "Lanyard LIGHTHOUSE", "price": 119000, "cat": "Accessories", "onesize": true, "color": "Black / White", "lead": "Black lanyard with the logo and LIGHTHOUSE lettering, a detachable buckle and a metal swivel clip.", "desc": "Black strap with white print: logo, LIGHTHOUSE lettering, \"A light that shines through the darkness\" and the coordinates 07°14'S // 112°45'E.\nDetachable buckle and metal swivel clip.\n\nImages are mockups; the actual product may differ slightly.", "photos": ["assets/images/image-172.webp", "assets/images/image-173.webp"]}];
+var MERCH=[{"id": "jersey", "name": "Jersey LIGHTHOUSE 2019", "price": 759000, "cat": "Apparel", "desc": "Collared jersey in cream, black and grey.\nFront: logo, LIGHTHOUSE lettering and \"A light that shines through the darkness\".\nBack: name and number.\n\nImages are mockups; the actual product may differ slightly.", "photos": ["assets/images/image-184.webp", "assets/images/image-185.webp", "assets/images/image-186.webp", "assets/images/image-187.webp"], "lead": "Collared jersey with the logo and LIGHTHOUSE lettering, plus name and number on the back.", "color": "Cream / Black / Grey"}, {"id": "jacket", "name": "Track Jacket LIGHTHOUSE", "price": 1099000, "cat": "Apparel", "color": "Black / White", "lead": "Zip-up track jacket with the logo on the chest and LIGHTHOUSE lettering on the back.", "desc": "Black zip-up jacket with white piping, ribbed collar, cuffs and hem.\nFront: logo and two side pockets.\nBack: LIGHTHOUSE lettering.\n\nImages are mockups; the actual product may differ slightly.", "photos": ["assets/images/image-188.webp", "assets/images/image-189.webp"]}, {"id": "lanyard", "name": "Lanyard LIGHTHOUSE", "price": 119000, "cat": "Accessories", "onesize": true, "color": "Black / White", "lead": "Black lanyard with the logo and LIGHTHOUSE lettering, a detachable buckle and a metal swivel clip.", "desc": "Black strap with white print: logo, LIGHTHOUSE lettering, \"A light that shines through the darkness\" and the coordinates 07°14'S // 112°45'E.\nDetachable buckle and metal swivel clip.\n\nImages are mockups; the actual product may differ slightly.", "photos": ["assets/images/image-190.webp", "assets/images/image-191.webp"]}];
 var v=document.getElementById('merch-view'),home=document.getElementById('top'),sort='latest',query='',ONGKIR=150000;
 var bag=[],favs=[];try{var sv=JSON.parse(localStorage.getItem('lh-shop'))||{};bag=sv.bag||[];favs=sv.favs||[]}catch(e){}
 function save(){try{localStorage.setItem('lh-shop',JSON.stringify({bag:bag,favs:favs}))}catch(e){}}
@@ -46,10 +46,12 @@ function zoom(){var f=zoomFrom;zoomFrom=null;var w=v.querySelector('.mv'),stage=
 function card(p,withBuy){var c=el('div'),a=link('#merch/'+p.id);zoomLink(a);
  add(a,pic(p),el('span','cat',p.cat),el('span','nm',p.name),el('span','pr',rp(p.price)));add(c,a);
  if(withBuy)add(c,btn('buy',p.onesize?'View product':'Choose size',function(){choose(p)}));return c}
+var refresh=function(){},TAGS={jersey:'baju kaos shirt',jacket:'jaket',lanyard:'tali gantungan'};
 function toolbar(){var t=el('div','nav2'),f=el('form','search'),inp=el('input');
  inp.type='search';inp.placeholder='Search';inp.value=query;inp.setAttribute('aria-label','Search merch');
  var go=btn(null,null,null);go.type='submit';go.setAttribute('aria-label','Search');add(go,icon('search'));add(f,go,inp);
- f.onsubmit=function(e){e.preventDefault();query=inp.value.trim();if(location.hash==='#merch')render();else location.hash='merch'};
+ f.onsubmit=function(e){e.preventDefault();query=inp.value.trim();if(location.hash==='#merch')refresh();else location.hash='merch'};
+ inp.oninput=function(){query=inp.value.trim();if(location.hash==='#merch')refresh()};
  var h=link('#merch/favourites','ib'),b=link('#merch/bag','ib');h.setAttribute('aria-label','Favourites');b.setAttribute('aria-label','Bag');
  add(h,icon('heart'));add(b,icon('bag'),el('b','badge-n',total()||''));add(t,f,h,b);return t}
 function list(w){
@@ -57,10 +59,15 @@ function list(w){
  var t=el('div','tools'),s=el('select');s.setAttribute('aria-label','Sort');
  [['latest','Sort by latest'],['low','Price: low to high'],['high','Price: high to low']].forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];add(s,x)});
  s.value=sort;s.onchange=function(){sort=s.value;render()};
- add(t,el('span',null,query?'Results for \u201c'+query+'\u201d':'Showing 1\u2013'+MERCH.length+' of '+MERCH.length+' results'),s);
- var g=el('div','grid'),L=MERCH.filter(function(p){return(p.name+' '+p.cat).toLowerCase().indexOf(query.toLowerCase())>=0});
- if(sort!=='latest')L.sort(function(a,b){return((a.price||0)-(b.price||0))*(sort==='low'?1:-1)});
- L.forEach(function(p){add(g,card(p))});if(!L.length)add(g,el('p',null,'No matching products.'));add(w,t,g,note);
+ var count=el('span'),g=el('div','grid');count.setAttribute('role','status');add(t,count,s);
+ refresh=function(){
+  var words=query.toLowerCase().split(/\s+/).filter(Boolean);
+  var L=MERCH.filter(function(p){var text=(p.name+' '+p.cat+' '+(TAGS[p.id]||'')).toLowerCase();return words.every(function(q){return text.indexOf(q)>=0})});
+  if(sort!=='latest')L.sort(function(a,b){return((a.price||0)-(b.price||0))*(sort==='low'?1:-1)});
+  g.textContent='';L.forEach(function(p){add(g,card(p))});
+  count.textContent=query?L.length+(L.length===1?' result':' results')+' for \u201c'+query+'\u201d':'Showing 1\u2013'+L.length+' of '+L.length+' results';
+ };
+ refresh();add(w,t,g,note);
 }
 var size=null,SIZES=['S','M','L','XL','XXL'];
 function fold(title,open){var d=el('details','fold'),sum=el('summary',null,title),anim,isOpen=open;d.open=open;add(d,sum);
@@ -137,7 +144,7 @@ function render(){
  var h=location.hash.slice(1),on=h==='merch'||h.indexOf('merch/')===0;v.hidden=!on;if(!on)return;
  home.hidden=true;v.textContent='';
  var g=/\/size-guide$/.test(h),k=h.replace(/\/size-guide$/,''),p=MERCH.filter(function(x){return'merch/'+x.id===k})[0],w=el('div','mv'),top=el('div','top');
- add(top,link(g&&p?'#merch/'+p.id:p||h==='merch/bag'?'#merch':'#top',null,g&&p?'\u2190 Back to product':p?'\u2190 Merch':'\u2190 Back'),toolbar());
+ add(top,link(g&&p?'#merch/'+p.id:p||h==='merch/bag'||h==='merch/favourites'?'#merch':'#top',null,g&&p?'\u2190 Back to product':p?'\u2190 Merch':'\u2190 Back'),toolbar());
  note=el('p','note');note.setAttribute('role','status');add(w,top);if(h==='merch/bag'){w.classList.add('shop');bagPage(w)}else if(h==='merch/favourites'){w.classList.add('shop');favPage(w)}else if(p&&g){w.classList.add('guide');guide(w)}else if(p)detail(w,p);else list(w);add(v,w);
 }
 function enter(){render();if(v.hidden)return;var w=v.querySelector('.mv');w.classList.add('in');

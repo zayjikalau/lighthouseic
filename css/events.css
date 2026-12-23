@@ -8,3 +8,10 @@
 .evx p{margin:0 0 20px;font-weight:600}
 .evx button{border:0;border-radius:999px;padding:11px 24px;background:var(--a);color:#17121f;font:700 14px Barlow,sans-serif;cursor:pointer}
 .evgx{position:fixed;z-index:90;display:grid;place-items:center;overflow:hidden;background:#161618;color:#fff;font:400 64px "Bebas Neue",Impact,sans-serif;pointer-events:none}
+/* Warna Events mengikuti halaman depan */
+#events-view{background:#000}
+#events-view .evx-back{color:#fff}
+.evx{background:#141417}
+.evx h2{color:#fff}
+.evx small{color:#b9bcc5}
+.evx button{background:#eef0f4;color:#000}
