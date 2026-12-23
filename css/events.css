@@ -1,0 +1,10 @@
+#events-view{background:#0e0d18;padding:20px 4vw 80px;min-height:100vh;font-family:Barlow,"Segoe UI",sans-serif}
+.evx-back{display:block;max-width:1100px;margin:0 auto 16px;color:var(--beam)}
+.evx{display:flex;align-items:center;max-width:1100px;aspect-ratio:2.5/1;min-height:300px;margin:0 auto 34px;padding:30px 6%;border-radius:26px;background:var(--img,radial-gradient(circle at 70% 30%,rgba(255,255,255,.22),transparent 40%)),linear-gradient(120deg,var(--g));background-size:cover;background-position:center}
+.evx.r{justify-content:flex-end}
+.evx div{max-width:min(100%,420px);color:#fff}
+.evx small{font-weight:700;font-size:13px}
+.evx h2{margin:6px 0 10px;font:400 clamp(44px,6vw,76px)/.95 "Bebas Neue",Impact,sans-serif;color:#fff3cf;text-transform:uppercase}
+.evx p{margin:0 0 20px;font-weight:600}
+.evx button{border:0;border-radius:999px;padding:11px 24px;background:var(--a);color:#17121f;font:700 14px Barlow,sans-serif;cursor:pointer}
+.evgx{position:fixed;z-index:90;display:grid;place-items:center;overflow:hidden;background:#161618;color:#fff;font:400 64px "Bebas Neue",Impact,sans-serif;pointer-events:none}
