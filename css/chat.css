@@ -125,3 +125,27 @@
 #lhchat .cp .sw{display:flex;justify-content:space-between;flex-wrap:nowrap}
 #lhchat .cp .sw button{width:34px;height:34px;border:1px solid #77787f;border-radius:5px;cursor:pointer}
 #lhchat .set{max-height:70vh;overflow-y:auto}
+
+#lhchat .ctx{position:absolute;z-index:5;min-width:180px;padding:6px;background:#1b1b1f;border:1px solid #2c2c31;border-radius:10px;display:grid;gap:2px}
+#lhchat .ctx[hidden]{display:none}
+#lhchat .ctx button{background:none;border:0;border-radius:6px;padding:9px 10px;text-align:left;color:#dcdde0;font:600 14px inherit;font-family:inherit;cursor:pointer}
+#lhchat .ctx button:hover,#lhchat .ctx button:focus-visible{background:#2a2a2f}
+#lhchat .ed{color:#85868d;font-size:11px}
+#lhchat li[data-id]{-webkit-touch-callout:none}
+
+#lhchat .sheet.rec{display:flex;align-items:center;gap:8px;margin:0 10px calc(14px + env(safe-area-inset-bottom,0px));padding:10px;background:#111113;border-color:#2c2c31}
+#lhchat .sheet.rec[hidden]{display:none}
+#lhchat .vp{display:flex;align-items:center;gap:8px;width:100%;max-width:290px;min-width:0;box-sizing:border-box;margin-top:4px;padding:6px 10px 6px 6px;background:#151518;border:1px solid #2c2c31;border-radius:999px}
+#lhchat .sheet .vp{margin:0;flex:1;border:0;padding:0}
+#lhchat .vp button,#lhchat .sheet.rec>button{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:none;color:#c9cad0;cursor:pointer}
+#lhchat .vp svg,#lhchat .sheet.rec>button svg{width:20px;height:20px;fill:currentColor;stroke:none}
+#lhchat .sheet.rec>.sd{color:#fff}
+#lhchat .sheet.rec>.tr{border-left:1px solid #2c2c31;border-radius:0}
+#lhchat .vp .pl{width:36px;height:36px;border-radius:50%;background:#e4e5e9;color:#111113}
+#lhchat .vp .sp{width:34px;height:22px;background:#26262b;font:700 11px/1 inherit;font-family:inherit}
+#lhchat .wv{flex:1;display:flex;align-items:center;justify-content:space-between;height:24px;min-width:0;overflow:hidden;cursor:pointer}
+#lhchat .wv i{flex:none;width:2px;border-radius:2px;background:#66676e}
+#lhchat .wv i.on,#lhchat .wv.live i{background:#e4e5e9}
+#lhchat .wv.live{justify-content:flex-end;gap:3px;cursor:default;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+#lhchat .dot{flex:none;width:6px;height:6px;border-radius:50%;background:#c9cad0}
+#lhchat .tm{flex:none;font-size:13px;color:#dcdde0;font-variant-numeric:tabular-nums}
