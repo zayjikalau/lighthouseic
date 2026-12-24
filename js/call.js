@@ -30,7 +30,7 @@ mini.style.left=Math.max(4,Math.min(drag.l+dx,innerWidth-mini.offsetWidth-4))+'p
 back.addEventListener('click',function(e){if(drag&&drag.m)e.stopImmediatePropagation();drag=null},true);
 [page,mini,sound].forEach(function(e){document.body.appendChild(e)});
 
-var me=null,streams={},peers={},list=[],tiles={},queue=[],timer,busy=false,joining=false,failed=0;
+var me=null,streams={},peers={},list=[],tiles={},queue=[],ICE=null,timer,busy=false,joining=false,failed=0;
 function fail(t){msg.textContent=err.textContent=t}
 var outT;function minimize(on){if(document.fullscreenElement)document.exitFullscreen();clearTimeout(outT);
 if(on){mini.hidden=false;page.classList.add('out');outT=setTimeout(function(){page.hidden=true;page.classList.remove('out')},260);render()}
@@ -55,11 +55,11 @@ if(joining)return;if(!window.RTCPeerConnection||!navigator.mediaDevices){fail('C
 if(!key()){fail('Reload the page and try again.');return}joining=true;fail('');
 openMic().catch(function(){msg.textContent='Microphone is off: access was not allowed.'}).then(function(){
 joining=false;me=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(b){return b.toString(16).padStart(2,'0')}).join('');failed=0;page.hidden=false;mini.hidden=true;refresh();timer=setInterval(poll,1500);if(video)getCam()})}
-function leave(){if(!me)return;closePop();closeShare();send({id:me,leave:true}).catch(function(){});me=null;clearInterval(timer);Object.keys(peers).forEach(drop);['mic','cam','screen'].forEach(stop);list=[];queue=[];grid.textContent='';tiles={};sound.textContent='';if(document.fullscreenElement)document.exitFullscreen();page.hidden=mini.hidden=true;watch()}
+function leave(){if(!me)return;closePop();closeShare();send({id:me,leave:true}).catch(function(){});me=null;clearInterval(timer);Object.keys(peers).forEach(drop);['mic','cam','screen'].forEach(stop);list=[];queue=[];ICE=null;grid.textContent='';tiles={};sound.textContent='';if(document.fullscreenElement)document.exitFullscreen();page.hidden=mini.hidden=true;watch()}
 addEventListener('pagehide',leave);
 function send(body){return fetch(API,{method:'POST',keepalive:!!body.leave,headers:{'Content-Type':'application/json','X-Key':key()},body:JSON.stringify(body)})}
 
-function connect(id){var pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}]}),p=peers[id]={pc:pc,tx:[],ice:[],chain:Promise.resolve()};
+function connect(id){var pc=new RTCPeerConnection({iceServers:ICE||[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}]}),p=peers[id]={pc:pc,tx:[],ice:[],chain:Promise.resolve()};
 pc.onicecandidate=function(e){if(e.candidate)queue.push({to:id,data:{ice:e.candidate}})};
 pc.ontrack=function(){render()};pc.onconnectionstatechange=function(){if(pc.connectionState==='failed')msg.textContent='Could not connect to someone. Their network may block direct calls.';render()};
 if(me<id){KINDS.forEach(function(k,i){var t=pc.addTransceiver(i===0||i===3?'audio':'video',{direction:'sendrecv'});p.tx.push(t);t.sender.replaceTrack(track(k))});
@@ -71,8 +71,8 @@ return pc.setRemoteDescription(d.sdp).then(function(){p.ice.splice(0).forEach(fu
 p.tx=pc.getTransceivers();return Promise.all(p.tx.map(function(t,i){t.direction='sendrecv';return t.sender.replaceTrack(track(KINDS[i]))})).then(function(){return pc.createAnswer()}).then(function(a){return pc.setLocalDescription(a)}).then(function(){queue.push({to:from,data:{sdp:pc.localDescription}})})})}).catch(function(e){console.warn(e)})}
 function drop(id){peers[id].pc.close();delete peers[id]}
 function poll(){if(!me||busy)return;busy=true;var id=me,out=queue.splice(0,100),t=track('mic');
-send({id:id,name:load('lh-chat-name'),color:load('lh-chat-color'),mic:!!(t&&t.enabled),cam:!!streams.cam,screen:!!streams.screen,send:out}).then(function(r){return r.json().then(function(d){if(!r.ok)throw{stop:r.status===409,text:d.error};return d})}).then(function(d){
-if(me!==id)return;failed=0;list=d.peers;var ids=list.map(function(p){return p.id});
+send({id:id,name:load('lh-chat-name'),color:load('lh-chat-color'),mic:!!(t&&t.enabled),cam:!!streams.cam,screen:!!streams.screen,send:out,needIce:!ICE}).then(function(r){return r.json().then(function(d){if(!r.ok)throw{stop:r.status===409,text:d.error};return d})}).then(function(d){
+if(me!==id)return;failed=0;if(d.ice){ICE=d.ice;console.log('TURN',d.turn?'aktif':'belum aktif')}list=d.peers;var ids=list.map(function(p){return p.id});
 Object.keys(peers).forEach(function(k){if(ids.indexOf(k)<0)drop(k)});ids.forEach(function(k){if(k!==me&&!peers[k]&&me<k)connect(k)});
 d.signals.forEach(function(s){if(ids.indexOf(s.from)>=0)signal(s.from,s.data)});badge(list);render()}).catch(function(e){queue=out.concat(queue);
 if(e.stop){var text=e.text;leave();fail(text)}else if(++failed>3)msg.textContent='Connection to the server was lost. Retrying…'}).then(function(){busy=false})}
