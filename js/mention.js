@@ -39,11 +39,11 @@ new MutationObserver(scan).observe(list,{childList:true});scan();
 
 /* daftar saran saat mengetik @ */
 var box=el('div','at');box.hidden=true;box.setAttribute('role','listbox');pane.appendChild(box);
-var items=[],cur=0,from=0;
+var items=[],cur=0,from=0,field=msg;
 function close(){box.hidden=true}
-function pick(name){msg.setRangeText('@'+name+' ',from,msg.selectionStart,'end');close();msg.focus()}
+function pick(name){field.setRangeText('@'+name+' ',from,field.selectionStart,'end');close();field.focus();field.dispatchEvent(new Event('input',{bubbles:true}));close()}
 function paint(){items.forEach(function(x,i){x.b.classList.toggle('sel',i===cur);x.b.setAttribute('aria-selected',i===cur)});if(items[cur])items[cur].b.scrollIntoView({block:'nearest'})}
-function update(){var before=msg.value.slice(0,msg.selectionStart),m=/(^|\s)@([^@]{0,24})$/.exec(before);if(!m)return close();
+function update(){var before=field.value.slice(0,field.selectionStart),m=/(^|\s)@([^@]{0,24})$/.exec(before);if(!m)return close();
 from=before.length-m[2].length-1;var q=m[2].toLowerCase(),me=load('lh-chat-name').toLowerCase();box.textContent='';items=[];cur=0;
 function add(name,color,note,cls){var b=el('button',cls),i=el('i',null,cls?'@':name.charAt(0).toUpperCase());b.type='button';b.setAttribute('role','option');i.style.color=color;
 b.appendChild(i);b.appendChild(el('span',null,cls?'@'+name:name));if(note)b.appendChild(el('em',null,note));
@@ -52,11 +52,14 @@ var found=Object.keys(people).filter(function(n){return n.toLowerCase()!==me&&n.
 if(found.length){box.appendChild(el('small',null,'Members'));found.forEach(function(n){add(n,people[n])})}
 if('everyone'.indexOf(q)===0)add('everyone','#ffffff','Tag everyone in this room','all');
 if(!items.length)return close();
-box.hidden=false;box.style.bottom=(pane.clientHeight-form.offsetTop+6)+'px';paint()}
-msg.addEventListener('input',update);
-msg.addEventListener('click',update);
-msg.addEventListener('blur',function(){setTimeout(close,150)});
-msg.addEventListener('keydown',function(e){if(box.hidden||e.isComposing)return;var k=e.key;
+box.hidden=false;var p=pane.getBoundingClientRect(),a=(field===msg?form:field.parentNode).getBoundingClientRect(),top=a.top-p.top-box.offsetHeight-6;
+if(top<6&&field!==msg)top=a.bottom-p.top+6;box.style.bottom=(p.height-top-box.offsetHeight)+'px';paint()}
+/* berlaku untuk kolom ketik dan kotak edit */
+function on(type,fn){pane.addEventListener(type,function(e){var t=e.target;if(t===msg||(t.tagName==='TEXTAREA'&&t.closest('.edit'))){field=t;fn(e)}},true)}
+on('input',update);
+on('click',update);
+on('blur',function(){setTimeout(function(){if(document.activeElement!==field)close()},150)});
+on('keydown',function(e){if(box.hidden||e.isComposing)return;var k=e.key;
 if(k==='ArrowDown'||k==='ArrowUp'){cur=(cur+(k==='ArrowDown'?1:items.length-1))%items.length;paint()}
 else if(k==='Enter'||k==='Tab')pick(items[cur].name);
 else if(k==='Escape')close();else return;
