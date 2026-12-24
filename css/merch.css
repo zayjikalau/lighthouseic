@@ -131,3 +131,28 @@ dialog.mzoom img{width:42%}
 dialog.mzoom img.full{width:100%;height:100%;object-fit:contain}
 dialog.mzoom::backdrop{background:rgba(0,0,0,.85)}
 @media (max-width:900px){#merch-view .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}#merch-view .prod{grid-template-columns:1fr;gap:28px}#merch-view .stage2{order:-1}}
+
+
+#merch .mshow{left:32%;right:3%;display:flex;align-items:center;justify-content:center;gap:2%}
+#merch .mshow img{min-width:0;width:31%;max-width:340px;max-height:82%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
+#merch .mshow .mj{transform:rotate(-4deg)}
+#merch .mshow .mk{transform:rotate(4deg)}
+#merch .mshow img.ml{width:auto;height:44%;filter:drop-shadow(0 0 10px rgba(255,255,255,.28))}
+@media (max-width:700px){#merch .mshow img.ml{height:36%}}
+@media (max-width:700px){.tile.wide#merch{min-height:420px}#merch .mshow{left:4%;right:4%;bottom:42%;top:3%}#merch .mshow img{max-height:100%}}
+
+
+#meetup-view{background:#000;min-height:100vh;padding:24px 2vw 80px;overflow:hidden;font-family:Barlow,"Segoe UI",sans-serif}
+#meetup-view[hidden]{display:none}
+.mt-back{display:block;max-width:1400px;margin:0 auto 18px;color:#fff;text-decoration:none;font-weight:700}
+.mt-grid{max-width:1400px;margin:0 auto;columns:4;column-gap:20px}
+.mt-grid img{display:block;width:100%;object-fit:cover;border-radius:18px;margin-bottom:20px;break-inside:avoid}
+@media (max-width:900px){.mt-grid{columns:2;column-gap:10px}.mt-grid img{border-radius:12px;margin-bottom:10px}}
+.mt-card{cursor:pointer}
+.evx.mt-card{gap:4%;justify-content:space-between;aspect-ratio:auto;height:440px}
+.mt-prev{flex:1;align-self:stretch;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.mt-prev img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 35%;border-radius:12px}
+.mt-prev img:nth-child(5){object-position:50% 62%}
+@media (max-width:760px){.evx.mt-card{flex-direction:column;align-items:stretch;gap:20px;height:auto}.mt-prev{flex:none;aspect-ratio:1}}
+
+.mt-ghost{position:fixed!important;z-index:90;margin:0!important;pointer-events:none}

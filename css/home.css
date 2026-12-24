@@ -1,0 +1,81 @@
+/* Video-style home */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;animation:gone .6s 2s forwards}
+#intro img{width:90px;opacity:0;animation:pulse 2s ease-in-out forwards}
+@keyframes pulse{40%{opacity:.35}70%{opacity:.12}100%{opacity:.4;transform:scale(1.08)}}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+.stage{position:relative;max-width:980px;margin:40px auto 0;padding:0 20px}
+.mosaic{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;animation:settle 1.8s 2s cubic-bezier(.2,.7,.2,1) both}
+.mosaic span{aspect-ratio:4/5;border-radius:4px;background:#17171a center top/cover;filter:grayscale(1) brightness(.6)}
+.mosaic span:nth-child(3n){background-color:#26262b}
+@keyframes settle{from{transform:scale(1.9);opacity:0}30%{opacity:.35}to{transform:none;opacity:1}}
+.mark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,rgba(0,0,0,.9),transparent);animation:up 1s 3s both}
+.mark img{width:clamp(70px,14vw,150px)}
+.mark h1{margin:8px 0 0;font:400 clamp(36px,8vw,92px)/1 Anton,Impact,sans-serif;color:#fff}
+.bar{max-width:980px;margin:22px auto 70px;padding:0 20px;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;animation:up .8s 3.4s both}
+.bar p{margin:0;font-size:12px;color:#9a9da6}.bar b{display:block;color:#fff;text-transform:uppercase}.bar .r{text-align:right}
+.bar a,#ba,.tile em{padding:9px 22px;border-radius:999px;background:#eef0f4;color:#000;font-style:normal;font-weight:600;font-size:14px}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+#divisions{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;width:100%;min-height:460px;padding:30px 16px;border:0;border-radius:18px;background:#141417;color:#fff;font:inherit;cursor:pointer;transition:transform .35s,opacity .7s}
+.tile.wide{min-height:380px;align-items:flex-start;padding:40px;margin-bottom:16px}
+.tile:hover,.tile:focus-visible{transform:scale(1.02)}
+.tile.wait{opacity:0;transform:translateY(60px)}
+.tile small,#bs{position:relative;text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:#b9bcc5}
+.tile strong{position:relative;font:400 clamp(34px,5vw,60px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.tile em{position:relative}
+.art{position:absolute;inset:0;pointer-events:none}
+.beam2{background:conic-gradient(from 235deg at 82% 28%,transparent,rgba(238,240,244,.3) 40deg,transparent 75deg)}
+.disc{inset:40px 0 auto;margin:auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(#eef0f4 0 12%,#000 13% 16%,transparent 17%),repeating-radial-gradient(#0a0a0b 0 5px,#2b2b30 6px 7px)}
+.film{inset:50px 15% auto;height:200px;transform:rotate(-7deg);border-block:22px dashed #55565e;background:linear-gradient(135deg,#3a3b42,#1c1c20)}
+.squad{display:flex;justify-content:center;align-items:flex-start;padding-top:30px}
+.squad img{width:48%;margin:0 -9%;-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent)}
+#big{position:fixed;z-index:60;overflow:auto;background:#141417;border:1px solid #333;border-radius:18px;transition:all .5s cubic-bezier(.2,.8,.2,1)}
+#big .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 24px;opacity:0;transition:opacity .3s}
+#big.open .in{opacity:1}
+#bt{margin:10px 0;font:400 clamp(48px,10vw,110px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff}
+#bl{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#bl li{padding:12px 20px;border:1px solid #3a3a40;border-radius:12px}
+#bx{position:absolute;top:14px;right:18px;z-index:1;width:42px;height:42px;border:0;border-radius:50%;background:#eef0f4;font-size:26px;cursor:pointer}
+@media (max-width:760px){.trio{grid-template-columns:1fr}.tile{min-height:380px}.mosaic{grid-template-columns:repeat(4,1fr)}.mosaic span:nth-child(n+9){display:none}.stage{margin-top:20px}.bar{grid-template-columns:1fr;text-align:center}.bar .r{text-align:center}.bar a{justify-self:center}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}.mosaic,.mark,.bar{animation:none}.tile,#big{transition:none}}
+
+/* Times New Roman flattened headings + subpages */
+.mark h1,.tile strong,#page-view h1,#news h2 .flat,#news .ev .mid .flat,.about h2 .flat{font-family:"Times New Roman",Times,serif;font-weight:700;text-transform:uppercase;letter-spacing:0;line-height:1;display:inline-block;transform:scaleY(1.85);transform-origin:center}
+.mark h1{font-size:clamp(30px,6vw,72px);margin:36px 0 0}
+.tile strong{font-size:clamp(28px,3.6vw,44px);margin:18px 0}
+#page-view{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px}
+#page-view[hidden]{display:none}
+#page-view>a{align-self:flex-start;color:#fff}
+#page-view small{margin-top:auto;text-transform:uppercase;letter-spacing:.2em;color:#b9bcc5}
+#page-view h1{font-size:clamp(46px,10vw,100px);margin:54px 0;color:#fff}
+#pl{list-style:none;padding:0;margin:20px 0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#pl li{padding:12px 20px;border:1px solid #3a3a40;border-radius:12px}
+
+/* Game panel art */
+.slant[data-game="minecraft"]{--idle:url("../assets/images/ui/minecraft.jpg");--hover:var(--idle)}
+.slant[data-game="minecraft"] .bg{background-position:50% 50%}
+.slant[data-game="cs2"]{--idle:url("../assets/images/ui/cs2.jpg");--hover:var(--idle)}
+.slant[data-game="cs2"] .bg{background-position:44% 50%}
+.slant[data-game="monster-hunter-wilds"]{--idle:url("../assets/images/ui/monster-hunter-wilds.jpg");--hover:var(--idle)}
+.slant[data-game="monster-hunter-wilds"] .bg{background-position:54% 50%}
+.slant[data-game="slay-the-spire-2"]{--idle:url("../assets/images/ui/slay-the-spire-2.jpg");--hover:var(--idle)}
+.slant[data-game="slay-the-spire-2"] .bg{background-position:42% 50%}
+.slant[data-game="final-fantasy-xiv"]{--idle:url("../assets/images/ui/final-fantasy-xiv.jpg");--hover:var(--idle)}
+.slant[data-game="final-fantasy-xiv"] .bg{background-position:24% 50%}
+.slant[data-game="final-fantasy-xiv"] .logo{width:min(180px,58%)}
+.slant .idle{filter:brightness(.55)}
+/* lima panel: teks dan logo dipas-kan */
+@media (min-width:761px){.slant:first-child>:not(.bg){left:calc(var(--s)*.25)}.slant:last-child>:not(.bg){right:calc(var(--s)*.25)}.gview .slant .name{font-size:clamp(18px,2vw,40px)}.gview .slant:first-child .name,.gview .slant:last-child .name{max-width:calc(100% - var(--s)*1.7)}}
+.slant .name,.slant .count,.slant .logo{opacity:1;color:#fff;text-shadow:0 2px 12px #000}
+.slant .count{background:rgba(0,0,0,.6)}.slant .logo{filter:drop-shadow(0 2px 10px #000)}
+.slant .name{font-size:clamp(20px,2.3vw,44px)}
+
+/* Realm idle slideshow: crossfade between season photos */
+.rv-show{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease;background:#000}
+.rv-show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.rv-show img.on{opacity:1}
+.rv-show img{transform:scale(1.18);will-change:transform,opacity}
+.rv-pic.idle .rv-show{opacity:1}
+.rv-pic.idle #rv-img,.rv-pic.idle .mos{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.rv-show,.rv-show img{transition:none}}

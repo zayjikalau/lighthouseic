@@ -1,7 +1,0 @@
-#merch .mshow{left:32%;right:3%;display:flex;align-items:center;justify-content:center;gap:2%}
-#merch .mshow img{min-width:0;width:31%;max-width:340px;max-height:82%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
-#merch .mshow .mj{transform:rotate(-4deg)}
-#merch .mshow .mk{transform:rotate(4deg)}
-#merch .mshow img.ml{width:auto;height:44%;filter:drop-shadow(0 0 10px rgba(255,255,255,.28))}
-@media (max-width:700px){#merch .mshow img.ml{height:36%}}
-@media (max-width:700px){.tile.wide#merch{min-height:420px}#merch .mshow{left:4%;right:4%;bottom:42%;top:3%}#merch .mshow img{max-height:100%}}

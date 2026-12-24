@@ -1,0 +1,127 @@
+#lhchat{position:fixed;top:0;bottom:0;right:0;width:min(340px,calc(100vw - 34px));z-index:80;transform:translateX(100%);transition:transform .3s ease;font:14px/1.45 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;color:#ececee}
+#lhchat.open{transform:none}
+#lhchat .tab{position:absolute;right:100%;top:50%;margin-top:-48px;width:30px;height:96px;border:0;border-radius:12px 0 0 12px;background:#2b2c30;color:#fff;cursor:pointer;padding:0}
+#lhchat .tab:hover{background:#3a3b40}
+#lhchat .tab svg{width:14px;height:44px;transition:transform .3s}
+#lhchat.open .tab svg{transform:scaleX(-1)}
+#lhchat .pane{height:100%;display:flex;flex-direction:column;background:#2b2c30;border-left:1px solid #3d3e44;visibility:hidden;transition:visibility .3s}
+#lhchat.open .pane{visibility:visible}
+#lhchat h2{margin:0;padding:16px 18px;font-size:16px;font-weight:700;border-bottom:1px solid #3d3e44}
+#lhchat ol{flex:1;overflow-y:auto;margin:0;padding:8px 0;list-style:none}
+#lhchat li{display:flex;gap:12px;padding:8px 18px}
+#lhchat li:hover{background:#323338}
+#lhchat .av{flex:none;width:36px;height:36px;border-radius:50%;background:#55565d;display:grid;place-items:center;font-weight:700}
+#lhchat li div{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+#lhchat time{margin-left:8px;font-size:12px;color:#a2a3aa}
+#lhchat .empty{padding:24px 18px;color:#a2a3aa}
+#lhchat form{display:grid;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#lhchat input{width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:10px;background:#3a3b41;color:#fff;font:inherit;font-size:16px;padding:10px 12px}
+#lhchat input:focus{outline:0;border-color:#9a9ba3}
+#lhchat h2{display:flex;justify-content:space-between;align-items:center;padding-block:10px}
+#lhchat .ic{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:#c9cad0;cursor:pointer;display:grid;place-items:center;padding:0}
+#lhchat .ic:hover,#lhchat .ic[aria-expanded=true]{background:#43444b;color:#fff}
+#lhchat .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#lhchat .set{padding:14px 18px;border-bottom:1px solid #3d3e44;background:#323338;display:grid;gap:8px}
+#lhchat .set[hidden]{display:none}
+#lhchat .sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#lhchat .sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+#lhchat .sw button[aria-pressed=true]{border-color:#fff}
+#lhchat .sw input{width:36px;height:32px;padding:0;background:none}
+#lhchat form{grid-template-columns:auto 1fr;align-items:center}
+#lhchat li img{display:block;max-width:100%;max-height:260px;border-radius:10px;margin-top:4px}
+#lhchat .note{grid-column:1/-1;color:#ffb4b4;font-size:13px}
+#lhchat .note:empty{display:none}
+@media (min-width:1100px){body{transition:padding-right .3s ease}html.lc-open body{padding-right:340px}}
+@media (prefers-reduced-motion:reduce){#lhchat,#lhchat *,body{transition:none!important}}
+/* tampilan ala Discord */
+:root{--lcw:clamp(340px,26vw,460px)}
+#lhchat{width:min(var(--lcw),calc(100vw - 34px));font-size:15px;color:#dcdde0}
+#lhchat .pane{background:#000;border-left:1px solid #1c1c20}
+#lhchat .tab{background:#1a1a1e}#lhchat .tab:hover{background:#2a2a2f}
+#lhchat ol{display:flex;flex-direction:column;padding:12px 0 8px}
+#lhchat ol>li:first-child{margin-top:auto}
+#lhchat li{gap:14px;padding:9px 16px;flex:none}
+#lhchat li:hover{background:#0d0d10}
+#lhchat .av{width:42px;height:42px;background:#1f1f24}
+#lhchat b{font-weight:600}
+#lhchat time{color:#85868d;font-size:12px}
+#lhchat li img{max-width:100%;max-height:300px;border-radius:8px}
+#lhchat form{display:flex;flex-wrap:wrap;gap:2px;margin:0 10px calc(14px + env(safe-area-inset-bottom,0px));padding:6px 8px;background:#0b0b0d;border:1px solid #222226;border-radius:12px}
+#lhchat .msg{flex:1;width:0;min-width:120px;background:transparent;border:0}
+#lhchat .set{background:#0b0b0d;border:1px solid #222226;border-radius:12px;margin:0 10px 8px}
+#lhchat .set input,#lhchat .nick{background:#1a1a1e}
+#lhchat .emo{display:grid;grid-template-columns:repeat(8,1fr);margin:0 10px 8px;padding:6px;background:#0b0b0d;border:1px solid #222226;border-radius:12px}
+#lhchat .emo[hidden]{display:none}
+#lhchat .emo button{background:none;border:0;border-radius:8px;font-size:21px;padding:4px 0;cursor:pointer}
+#lhchat .emo button:hover{background:#222226}
+@media (min-width:1100px){html.lc-open body{padding-right:var(--lcw)}}
+#lhchat .menu,#lhchat .sheet{margin:0 10px 8px;padding:8px;background:#1b1b1f;border:1px solid #2c2c31;border-radius:12px;display:grid;gap:2px}
+#lhchat .menu{width:max-content;min-width:230px}
+#lhchat .menu[hidden],#lhchat .sheet[hidden]{display:none}
+#lhchat .menu button{display:flex;gap:12px;align-items:center;background:none;border:0;border-radius:8px;color:#dcdde0;font-family:inherit;font-size:15px;font-weight:600;padding:11px 10px;text-align:left;cursor:pointer}
+#lhchat .menu button:hover{background:#2a2a30}
+#lhchat .menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#lhchat .sheet{gap:8px;padding:12px}
+#lhchat .go{border:0;border-radius:8px;background:#3a3b42;color:#fff;font:inherit;padding:8px 12px;cursor:pointer;text-align:left}
+#lhchat .go:hover{background:#4a4b53}
+#lhchat .opt{display:flex;justify-content:space-between;gap:16px;margin-top:4px;min-width:220px}
+#lhchat .opt[aria-pressed=true]{outline:1px solid #9a9ba3}
+#lhchat .th{border-left:2px solid #44454c;padding-left:10px;margin-top:4px;display:grid;gap:4px}
+#lhchat audio{display:block;max-width:100%;margin-top:4px}
+#lhchat a{color:#fff}
+#lhchat .fc{display:flex;align-items:center;gap:12px;margin-top:6px;padding:14px 16px;background:#0f0f12;border:1px solid #27272c;border-radius:8px;text-decoration:none;white-space:normal}
+#lhchat .fc:hover{background:#15151a}
+#lhchat .fc svg{flex:none;width:30px;height:40px}
+#lhchat .fc span{min-width:0;display:grid}
+#lhchat .fc .fn{color:#fff;font-size:16px;overflow-wrap:anywhere}
+#lhchat .fc:hover .fn{text-decoration:underline}
+#lhchat .fc small{color:#85868d;font-size:12px}
+#lhchat li>div{flex:1}
+#lhchat .poll{margin-top:6px;padding:16px;background:#0b0b0e;border:1px solid #26262b;border-radius:8px;display:grid;gap:8px;white-space:normal}
+#lhchat .poll small{color:#85868d;font-size:13px}
+#lhchat .pq{font-size:16px;color:#ececee}
+#lhchat .po{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;background-color:#161619;border:1px solid transparent;border-radius:8px;color:#ececee;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+#lhchat .po:disabled{cursor:default}
+#lhchat .po[aria-pressed=true]{border-color:#fff}
+#lhchat .po i{flex:none;width:16px;height:16px;border:2px solid #dcdde0;border-radius:50%}
+#lhchat .po i.sq{border-radius:4px}
+#lhchat .po[aria-pressed=true] i{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 3px #161619}
+#lhchat .pf{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+#lhchat .pf>:first-child{margin-right:auto}
+#lhchat .lk{background:none;border:0;color:#ececee;font:inherit;font-weight:600;cursor:pointer}
+#lhchat .vt,#lhchat .post{background:#fff;border:0;border-radius:8px;color:#000;font:inherit;font-weight:600;padding:9px 18px;cursor:pointer}
+#lhchat .vt:disabled{opacity:.5;cursor:default}
+#lhchat .pd{width:min(466px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-sizing:border-box;padding:16px;background:#0b0b0e;border:1px solid #26262b;border-radius:12px;color:#dcdde0;overflow-y:auto}
+#lhchat .pd[open]{display:grid;gap:8px}
+#lhchat .pd::backdrop{background:rgba(0,0,0,.7)}
+#lhchat .hd{display:flex;justify-content:space-between;align-items:center;font-size:19px}
+#lhchat .pd label{display:grid;gap:8px;margin-top:8px}
+#lhchat .pd input,#lhchat .pd select{box-sizing:border-box;width:100%;min-width:0;background:#0f0f12;border:1px solid #2c2c31;border-radius:8px;color:#ececee;font:inherit;font-size:16px;padding:11px 12px}
+#lhchat .pd input:focus,#lhchat .pd select:focus{outline:0;border-color:#fff}
+#lhchat .cnt{justify-self:end;color:#85868d;font-size:12px}
+#lhchat .ans{display:grid;gap:4px}
+#lhchat .ar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;border:1px solid #2c2c31;border-radius:8px;background:#0f0f12}
+#lhchat .ar:focus-within{border-color:#fff}
+#lhchat .pd .ar input{border:0;background:none}
+#lhchat .ar button,#lhchat .x{background:none;border:0;color:#b5b6bc;font-size:18px;min-width:40px;min-height:40px;cursor:pointer}
+#lhchat .ep{grid-column:1/-1;display:flex;flex-wrap:wrap}
+#lhchat .ep[hidden]{display:none}
+#lhchat .more{justify-self:end;background:#19191d;border:1px solid #2c2c31;border-radius:8px;color:#ececee;font:inherit;font-weight:600;padding:9px 16px;cursor:pointer}
+#lhchat .more:disabled{opacity:.5}
+#lhchat .er{color:#ffb4b4;font-size:13px}
+#lhchat .pd .mu{display:flex;align-items:center;margin-top:0}
+#lhchat .pd .mu input{width:20px;height:20px}
+#lhchat .cp{display:grid;gap:14px;margin-top:4px}
+#lhchat .sv{position:relative;height:160px;border-radius:4px;cursor:crosshair;touch-action:none;background-image:linear-gradient(transparent,#000),linear-gradient(90deg,#fff,transparent)}
+#lhchat .sv i{position:absolute;width:10px;height:10px;margin:-6px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 2px #000;pointer-events:none}
+#lhchat .cp .hue{-webkit-appearance:none;appearance:none;height:8px;padding:0;border:0;border-radius:4px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+#lhchat .hue::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:18px;border:0;border-radius:4px;background:#fff;cursor:pointer}
+#lhchat .hue::-moz-range-thumb{width:8px;height:18px;border:0;border-radius:4px;background:#fff;cursor:pointer}
+#lhchat .hx{display:flex;align-items:center;gap:6px;padding:2px 10px 2px 12px;border:2px solid #fff;border-radius:10px;color:#85868d}
+#lhchat .cp .hx input{flex:1;width:0;padding:8px 0;border:0;background:none}
+#lhchat .hx button{background:none;border:0;padding:4px;color:#fff;cursor:pointer;display:flex}
+#lhchat .hx button[hidden]{display:none}
+#lhchat .hx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#lhchat .cp .sw{display:flex;justify-content:space-between;flex-wrap:nowrap}
+#lhchat .cp .sw button{width:34px;height:34px;border:1px solid #77787f;border-radius:5px;cursor:pointer}
+#lhchat .set{max-height:70vh;overflow-y:auto}
