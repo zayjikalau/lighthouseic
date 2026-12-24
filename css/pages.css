@@ -86,16 +86,7 @@
 a.pill,a.back,a.rv-back{display:inline-flex;align-items:center;gap:0;padding:0;border:0;border-radius:0;background:none;color:#fff;font-family:Barlow,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:700;font-size:13px;line-height:1.6;letter-spacing:.06em;text-transform:uppercase}
 a.pill:hover,a.back:hover,a.rv-back:hover{background:none;color:#a8aeba}
 /* Season photo mosaic */
-.mos{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:8px;background:#000}
-.mos-row{display:flex;gap:6px;flex:1 1 0;min-height:0;transition:flex-grow .45s ease}
-.mos button{flex:1 1 0;min-width:0;padding:0;border:0;cursor:pointer;background:#000 center/cover no-repeat;transition:flex-grow .45s ease,clip-path .45s ease;clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
-.mos button+button{clip-path:polygon(4% 0,100% 0,100% 96%,0 100%)}
-.mos button+button+button{clip-path:polygon(0 4%,100% 0,100% 100%,3% 100%)}
-.mos-row:focus-within,.mos-row.on{flex-grow:3.2}
-.mos button:focus,.mos button.on{flex-grow:5;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);outline:2px solid #d9dce4;outline-offset:-2px}
-@media (hover:hover){.mos-row:hover{flex-grow:3.2}.mos button:hover{flex-grow:5;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
-@media (max-width:760px){.rv-pic.has-mos{height:48vh}}
-@media (prefers-reduced-motion:reduce){.mos-row,.mos button{transition:none}}
+@media (max-width:760px){.rv-pic.has-mos{height:44vh}.rv .rv-item{scroll-margin-top:calc(44vh + 90px)}}
 /* Game tabs: sliding highlight */
 .gtabs a{position:relative;z-index:1;transition:color .3s,border-color .3s}
 .gtabs a[aria-current]{background:none;border-color:transparent;color:#101216;transition-delay:.18s}
