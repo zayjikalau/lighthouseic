@@ -12,6 +12,25 @@ async function owner(request) {
   return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Server TURN dipakai kalau dua browser tidak bisa tersambung langsung.
+// Butuh secret TURN_KEY_ID dan TURN_KEY_API_TOKEN. Token asli tidak pernah dikirim ke browser.
+const STUN = [{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"] }];
+async function iceServers(env) {
+  if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN) return STUN;
+  try {
+    const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.TURN_KEY_API_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ ttl: 21600 })
+    });
+    if (!r.ok) { console.log("TURN gagal", r.status); return STUN; }
+    const list = [].concat((await r.json()).iceServers || []);
+    // port 53 diblokir browser
+    const out = list.map(s => ({ ...s, urls: [].concat(s.urls).filter(u => !/:53(\?|$)/.test(u)) })).filter(s => s.urls.length);
+    return out.length ? out : STUN;
+  } catch (e) { console.log("TURN gagal", e.message); return STUN; }
+}
+
 async function setup(db) {
   await db.batch([
     db.prepare("CREATE TABLE IF NOT EXISTS call_peers (id TEXT PRIMARY KEY, owner TEXT NOT NULL, name TEXT NOT NULL, color TEXT NOT NULL, mic INTEGER, cam INTEGER, screen INTEGER, seen INTEGER NOT NULL)"),
@@ -77,5 +96,10 @@ export async function onRequest({ request, env }) {
   ]);
   const { results } = await db.prepare("DELETE FROM call_signals WHERE dst = ? RETURNING n, src, data").bind(id).all();
   results.sort((a, b) => a.n - b.n);
-  return json({ peers: await peers(db), signals: results.map(r => ({ from: r.src, data: JSON.parse(r.data) })) });
+  const out = { peers: await peers(db), signals: results.map(r => ({ from: r.src, data: JSON.parse(r.data) })) };
+  if (x.needIce) {
+    out.ice = await iceServers(env);
+    out.turn = out.ice.some(s => [].concat(s.urls).some(u => u.startsWith("turn")));
+  }
+  return json(out);
 }
