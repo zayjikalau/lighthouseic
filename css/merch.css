@@ -153,17 +153,23 @@ dialog.mzoom::backdrop{background:rgba(0,0,0,.85)}
 @media (max-width:700px){.tile.wide#merch{min-height:420px}#merch .mshow{left:4%;right:4%;bottom:42%;top:3%}#merch .mshow img{max-height:100%}}
 
 
-#meetup-view{background:#000;min-height:100vh;padding:24px 2vw 80px;overflow:hidden;font-family:Barlow,"Segoe UI",sans-serif}
-#meetup-view[hidden]{display:none}
+#meetup-view,#empatrio-view,#karaoke-view{background:#000;min-height:100vh;padding:24px 2vw 80px;overflow:hidden;font-family:Barlow,"Segoe UI",sans-serif}
+#meetup-view[hidden],#empatrio-view[hidden],#karaoke-view[hidden]{display:none}
 .mt-back{display:block;max-width:1400px;margin:0 auto 18px;color:#fff;text-decoration:none;font-weight:700}
 .mt-grid{max-width:1400px;margin:0 auto;columns:4;column-gap:20px}
 .mt-grid img{display:block;width:100%;object-fit:cover;border-radius:18px;margin-bottom:20px;break-inside:avoid}
 @media (max-width:900px){.mt-grid{columns:2;column-gap:10px}.mt-grid img{border-radius:12px;margin-bottom:10px}}
 .mt-card{cursor:pointer}
 .evx.mt-card{gap:4%;justify-content:space-between;aspect-ratio:auto;height:440px}
-.mt-prev{flex:1;align-self:stretch;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:8px;min-width:0}
-.mt-prev img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 35%;border-radius:12px}
-.mt-prev img:nth-child(5){object-position:50% 62%}
-@media (max-width:760px){.evx.mt-card{flex-direction:column;align-items:stretch;gap:20px;height:auto}.mt-prev{flex:none;aspect-ratio:1}}
+.evx.mt-card{overflow:hidden}
+.mt-prev{flex:0 0 58%;align-self:stretch;display:flex;gap:10px;min-width:0;margin:-30px 0;overflow:hidden}
+.mt-prev>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.mt-prev img{width:100%;min-height:0;flex-basis:0;object-fit:cover;object-position:50% 35%;border-radius:14px}
+@media (max-width:760px){.evx.mt-card{flex-direction:column;align-items:stretch;gap:20px;height:auto}.mt-prev{flex:none;aspect-ratio:1;margin:0;border-radius:14px}}
 
 .mt-ghost{position:fixed!important;z-index:90;margin:0!important;pointer-events:none}
+
+/* kolom teks selebar sama di semua panel, jadi tepi kirinya segaris; sisi gambar berselang-seling */
+.evx>div{flex:none;width:38%;max-width:none}
+.evx:not(.r)>.mt-prev{order:2}
+@media (max-width:760px){.evx>div{width:100%}.evx:not(.r)>.mt-prev{order:0}}

@@ -1,5 +1,5 @@
 /* Data contoh: hanya aktif kalau halaman TIDAK dibuka dari lighthouseic.pages.dev */
-if(!/(^|\.)lighthouseic\.pages\.dev$/.test(location.hostname))(function(){var store={'lh-chat-key':'0'.repeat(48),'lh-chat-name':'Kamu'},mem={getItem:function(k){return k in store?store[k]:null},setItem:function(k,v){store[k]=String(v)}};
+if(!/(^|\.)lighthouseic\.pages\.dev$/.test(location.hostname))(function(){window.LH_FILE_MAX=25e6;var store={'lh-chat-key':'0'.repeat(48),'lh-chat-name':'Kamu'},mem={getItem:function(k){return k in store?store[k]:null},setItem:function(k,v){store[k]=String(v)}};
 try{window.localStorage.getItem('x')}catch(e){Object.defineProperty(window,'localStorage',{value:mem,configurable:true})}
 if(!localStorage.getItem('lh-chat-key'))localStorage.setItem('lh-chat-key',store['lh-chat-key'])
 var T=Date.now(),rev=3,id=3,rows=[{id:1,rev:1,t:T-240000,n:'hendri',c:'#ff3b3b',m:'malam ini call?'},{id:2,rev:2,t:T-180000,n:'Flein',c:'#1e90ff',m:'gas'},{id:3,rev:3,t:T-60000,n:'joava',c:'#96cc60',m:'klik ikon telepon di atas'}];
