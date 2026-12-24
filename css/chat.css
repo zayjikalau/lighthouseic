@@ -400,13 +400,23 @@
 /* bar pesan belum dibaca dan animasi hapus */
 #lhchat .unread{position:relative;z-index:4;height:0}
 #lhchat .unread[hidden]{display:none}
-#lhchat .unread>div{position:absolute;top:0;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#5865f2;border-radius:0 0 8px 8px;animation:lhdrop .22s ease}
-#lhchat .unread button{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 12px;border:0;background:none;color:#fff;font:600 13px/20px inherit;font-family:inherit;text-align:left;cursor:pointer}
+#lhchat .unread>div{position:absolute;top:0;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:0 0 8px 8px;animation:lhdrop .22s ease}
+#lhchat .unread button{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 12px;border:0;background:none;color:#000;font:600 13px/20px inherit;font-family:inherit;text-align:left;cursor:pointer}
 #lhchat .unread .umark{flex:none}
 #lhchat .unread .umark:hover span{text-decoration:underline}
-#lhchat .unread svg{width:18px;height:18px;fill:#fff}
-#lhchat .unread .ck{fill:none;stroke:#5865f2;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#lhchat .unread svg{width:18px;height:18px;fill:#000}
+#lhchat .unread .ck{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @keyframes lhdrop{from{opacity:0;transform:translateY(-8px)}}
 #lhchat .ghost{position:absolute;z-index:3;overflow:hidden;pointer-events:none}
 #lhchat .ghost>li{position:absolute;left:0;right:0;margin:0;list-style:none}
 @media (prefers-reduced-motion:reduce){#lhchat .unread>div{animation:none}}
+
+#lhchat .gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:14px;margin:0;padding:28px;background:#000;border:0;border-radius:0;text-align:center}
+#lhchat .gate[hidden]{display:none}
+#lhchat .gate b{font:700 20px/1 "Times New Roman",Times,serif;transform:scaleY(1.6);margin-bottom:8px;color:#fff}
+#lhchat .gate input{flex:none;background:#1a1a1e;text-align:center}
+#lhchat .gate button{border:0;border-radius:10px;background:#fff;color:#000;font:inherit;font-weight:700;padding:11px;cursor:pointer}
+#lhchat .gate button:disabled{opacity:.4;cursor:default}
+#lhchat form .ic{width:34px}
+#lhchat .msg{padding-inline:4px}
+#lhchat .msg::placeholder{font-size:14px}

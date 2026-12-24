@@ -1,4 +1,4 @@
-[['meetup-view','mekumo4k','#events/mekumo'],['empatrio-view','empatrio','#events/empatrio'],['karaoke-view','karaoke','#events/karaoke']].forEach(function(cfg){var m=document.getElementById(cfg[0]),ev=document.getElementById('events-view'),home=document.getElementById('top'),busy=false,calm=matchMedia('(prefers-reduced-motion: reduce)');
+[['meetup-view','mekumo4k','#events/mekumo'],['empatrio-view','empatrio','#events/empatrio'],['karaoke-view','karaoke','#events/karaoke'],['blokm-view','blok m','#events/blokm']].forEach(function(cfg){var m=document.getElementById(cfg[0]),ev=document.getElementById('events-view'),home=document.getElementById('top'),busy=false,calm=matchMedia('(prefers-reduced-motion: reduce)');
 var card=[].filter.call(ev.querySelectorAll('.evx'),function(a){return a.querySelector('h2').textContent.toLowerCase().indexOf(cfg[1])>-1})[0];card.classList.add('mt-card');
 var prev=document.createElement('span');prev.className='mt-prev';
 /* kolom acak atas-bawah seperti panel Events di halaman awal: geser atas, geser bawah (px), lalu perbandingan tinggi tiga fotonya */

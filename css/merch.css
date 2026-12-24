@@ -153,8 +153,8 @@ dialog.mzoom::backdrop{background:rgba(0,0,0,.85)}
 @media (max-width:700px){.tile.wide#merch{min-height:420px}#merch .mshow{left:4%;right:4%;bottom:42%;top:3%}#merch .mshow img{max-height:100%}}
 
 
-#meetup-view,#empatrio-view,#karaoke-view{background:#000;min-height:100vh;padding:24px 2vw 80px;overflow:hidden;font-family:Barlow,"Segoe UI",sans-serif}
-#meetup-view[hidden],#empatrio-view[hidden],#karaoke-view[hidden]{display:none}
+#meetup-view,#empatrio-view,#karaoke-view,#blokm-view{background:#000;min-height:100vh;padding:24px 2vw 80px;overflow:hidden;font-family:Barlow,"Segoe UI",sans-serif}
+#meetup-view[hidden],#empatrio-view[hidden],#karaoke-view[hidden],#blokm-view[hidden]{display:none}
 .mt-back{display:block;max-width:1400px;margin:0 auto 18px;color:#fff;text-decoration:none;font-weight:700}
 .mt-grid{max-width:1400px;margin:0 auto;columns:4;column-gap:20px}
 .mt-grid img{display:block;width:100%;object-fit:cover;border-radius:18px;margin-bottom:20px;break-inside:avoid}
