@@ -1,0 +1,112 @@
+#lhchat li{position:relative;transition:background .2s}
+#lhchat li .tools{position:absolute;right:10px;top:-14px;z-index:3;display:flex;flex:none;padding:3px;background:#1b1b1f;border:1px solid #2c2c31;border-radius:10px;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .18s,transform .18s;white-space:nowrap}
+#lhchat li:first-child .tools{top:0}
+#lhchat li:hover .tools,#lhchat li:focus-within .tools,#lhchat li.show .tools{opacity:1;pointer-events:auto;transform:none}
+#lhchat .tools button,#lhchat .pick button{min-width:32px;height:32px;border:0;border-radius:7px;background:none;color:#dcdde0;font-size:17px;cursor:pointer;transition:background .15s,transform .15s}
+#lhchat .tools button:hover,#lhchat .pick button:hover{background:#fff;color:#000;transform:scale(1.14)}
+#lhchat .pick{position:absolute;z-index:6;display:grid;grid-template-columns:repeat(8,34px);padding:6px;background:#1b1b1f;border:1px solid #2c2c31;border-radius:12px;animation:lhpop .18s ease}
+#lhchat .pick[hidden],#lhchat .rbar[hidden]{display:none}
+#lhchat .quote{display:block;max-width:100%;margin:0 0 3px;padding:0 0 0 8px;border:0;border-left:2px solid #55565d;background:none;color:#a2a3aa;font:13px inherit;font-family:inherit;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;text-align:left}
+#lhchat .quote:hover{color:#fff;border-color:#fff}
+#lhchat .fwd{display:block;color:#85868d;font-style:italic}
+#lhchat .rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+#lhchat .rx button{padding:2px 8px;border:1px solid transparent;border-radius:8px;background:#1f1f24;color:#dcdde0;font:inherit;cursor:pointer;animation:lhpop .25s ease;transition:background .15s,border-color .15s}
+#lhchat .rx button:hover{border-color:#77787f}
+#lhchat .rx button.me{background:#2c2c31;border-color:#fff}
+#lhchat .rbar{display:flex;justify-content:space-between;align-items:center;margin:0 10px 4px;padding:4px 6px 4px 12px;background:#161619;border-radius:10px;color:#a2a3aa}
+#lhchat .rbar button{width:32px;height:32px;border:0;background:none;color:#fff;cursor:pointer}
+#lhchat li.flash{animation:lhflash 1.4s ease}
+@keyframes lhflash{0%,40%{background:#3a3a40}}
+@keyframes lhpop{from{opacity:0;transform:scale(.7)}}
+.call{animation:callin .32s cubic-bezier(.2,.8,.2,1);transition:opacity .25s ease,transform .25s ease}
+.call.out{opacity:0;transform:translate(-30%,30%) scale(.3);pointer-events:none}
+@keyframes callin{from{opacity:0;transform:scale(.94)}}
+.call .tl{background:color-mix(in srgb,var(--c,#777) 18%,#141313);border:2px solid transparent;animation:lhpop .35s cubic-bezier(.2,.8,.2,1);transition:width .35s ease,background .3s,border-color .3s,transform .25s}
+.call .tl.talk{background:color-mix(in srgb,var(--c,#777) 42%,#141313);border-color:var(--c,#777);transform:translateY(-3px)}
+.call .tl.big.talk{transform:none}
+.call button,.cmini button{transition:background .2s,color .2s,border-color .2s,transform .15s}
+.call button:hover,.cmini button:hover{background:#fff;border-color:#fff;color:#000;transform:translateY(-3px)}
+.call button:active,.cmini button:active{transform:scale(.92)}
+.call button.end:hover,.cmini button.end:hover{background:#ff4550;border-color:#ff4550}
+.cmini{width:min(290px,calc(100vw - 24px));flex-direction:column;gap:0;padding:0;overflow:hidden;border-radius:12px;color:#fff;font:14px "Source Sans 3","Segoe UI",sans-serif;box-shadow:0 12px 34px rgba(0,0,0,.6);animation:miniin .35s cubic-bezier(.2,.9,.3,1.2);transition:border-color .25s}
+.cmini:hover{border-color:var(--c,#fff)}
+@keyframes miniin{from{opacity:0;transform:translateY(24px) scale(.85)}}
+.cmini .mback{display:block;width:100%;height:auto;padding:9px 12px;border:0;border-radius:0;text-align:left;cursor:move;touch-action:none}
+.cmini .mback:hover{transform:none}
+.cmini .mstage{display:grid;place-items:center;aspect-ratio:16/9;background:color-mix(in srgb,var(--c,#777) 22%,#000);cursor:pointer;overflow:hidden}
+.cmini video{width:100%;height:100%;min-height:0;object-fit:contain}
+.cmini video[hidden],.cmini .av[hidden]{display:none}
+.cmini .av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#1b1b1f;font-size:26px;font-weight:700}
+.cmini .mfoot{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 12px}
+.cmini .mwho{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cmini .meye{color:#b5b6bc;margin-right:4px}
+.cmini .mfoot button{width:36px;height:34px;border-radius:9px}
+.cmini svg{width:20px;height:20px}
+@media (min-width:701px){.call .tl:first-child:nth-last-child(n+3),.call .tl:first-child:nth-last-child(n+3)~.tl{max-width:min(900px,calc((100vh - 190px)*8/9))}}
+@media (prefers-reduced-motion:reduce){.call,.call .tl,.cmini,#lhchat li.flash,#lhchat .pick,#lhchat .rx button{animation:none}.call,.call .tl{transition:none}}
+
+
+.call .cbar .grp{display:flex;gap:2px;padding:4px;background:#0b0b0d;border:1px solid #222226;border-radius:16px}
+.call .cbar .grp button{position:relative;border-color:transparent;height:46px}
+.call .cbar .grp button.chev{width:28px;font-size:20px}
+.call .cbar .grp button:not(.chev):hover::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);padding:8px 12px;background:#161619;border:1px solid #2c2c31;border-radius:8px;font:600 14px "Source Sans 3",sans-serif;white-space:nowrap;color:#fff;pointer-events:none}
+.call.nomirror .tl.self video{transform:none}
+.pm{position:fixed;z-index:230;width:260px;max-height:calc(100dvh - 16px);overflow-y:auto;box-sizing:border-box;padding:8px;background:#131316;border:1px solid #2c2c31;border-radius:12px;color:#dcdde0;font:14px/1.35 "Source Sans 3","Segoe UI",sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.6);animation:lhpop .16s ease}
+.pm.psub{z-index:231;width:230px}.pm[hidden],.shr[hidden]{display:none}
+.pm p{margin:4px 8px;color:#85868d}
+.pm label{display:block;padding:8px 8px 2px;font-weight:600}
+.pm input[type=range]{width:100%;accent-color:#fff}
+.pm select{width:100%;margin:3px 0;padding:8px;background:#0b0b0d;color:#fff;border:1px solid #2c2c31;border-radius:8px}
+.pm button,.call .pm button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;height:auto;min-height:38px;padding:7px 8px;border:0;border-radius:8px;background:none;color:#dcdde0;text-align:left;font:inherit;cursor:pointer;transform:none}
+.pm button:hover,.call .pm button:hover{background:#26262c;color:#fff;transform:none}
+.pm button b{display:block;font-weight:600}.pm button small{display:block;color:#85868d;font-size:12px}
+.pm .go i::after{content:"›";font-style:normal;font-size:20px}
+.pm .rd i,.pm .ck i{flex:none;width:18px;height:18px;border:2px solid #6d6e76;border-radius:50%}
+.pm .ck i{border-radius:5px}
+.pm .rd.sel i{border:6px solid #fff;background:#000;width:18px;height:18px;box-sizing:border-box}
+.pm .rd i{box-sizing:border-box}
+.pm .ck.sel i{background:#fff;border-color:#fff;color:#000;font-style:normal;display:grid;place-items:center}.pm .ck.sel i::after{content:'✓';font-size:13px;font-weight:700}
+.pm .lvl{display:flex;gap:3px;padding:4px 8px}.pm .lvl i{flex:1;height:14px;border-radius:2px;background:#33343a}.pm .lvl i.lit{background:#3ba55d}
+.shr{position:fixed;inset:0;z-index:220;display:grid;place-items:center;padding:12px;background:rgba(0,0,0,.7);color:#fff;font:14px "Source Sans 3","Segoe UI",sans-serif}
+.sbox{width:min(640px,100%);max-height:100%;overflow:auto;box-sizing:border-box;padding:18px;background:#131316;border:1px solid #2c2c31;border-radius:16px;display:grid;gap:14px;animation:lhpop .22s ease}
+.sbox video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+.shr button,.call .shr button{display:block;width:auto;height:auto;padding:10px 14px;border:1px solid transparent;border-radius:9px;background:none;color:#dcdde0;font:600 14px "Source Sans 3",sans-serif;cursor:pointer;transform:none}
+.shr button:hover,.call .shr button:hover{background:#26262c;border-color:#fff;color:#fff;transform:none}
+.shr button.sel,.call .shr button.sel{background:#26262c;color:#fff}
+.stabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#0b0b0d;border-radius:12px}
+.sbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;min-height:150px}
+.shr .scard,.call .shr .scard{min-height:120px;background:#0b0b0d;border-color:#2c2c31}
+.scard b,.scard small{display:block}.scard small{margin-top:4px;color:#85868d;font-weight:500}
+.sfoot{display:flex;align-items:center;gap:10px}.sfoot>span{flex:1}.seg{display:flex;background:#0b0b0d;border-radius:10px;padding:3px}
+@media (max-width:700px){.call .cbar{flex-wrap:wrap;justify-content:center;padding-bottom:70px}.call .cbar .grp button{width:40px}.call .cbar .grp button.chev{width:24px}}
+
+
+#lhchat .pane{position:relative}
+#lhchat .menu,#lhchat .emo{position:absolute;left:10px;margin:0;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.7);animation:lhpop .16s ease;transform-origin:bottom left}
+#lhchat .emo{right:10px}
+.call .cbar .grp{align-items:center}
+.call .cbar .grp button.chev{display:flex;align-items:center;justify-content:center}
+.call .cbar .grp button svg{display:block}
+
+
+.cmini svg.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pm svg.ln{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pm button.act{justify-content:flex-start}
+.pm button.act i{display:none}
+.pm button.red{color:#f36b6f}
+.pm button.red:hover{background:#d22d39;color:#fff}
+.pm button:disabled{opacity:.5;cursor:default}
+.pm hr{border:0;border-top:1px solid #2c2c31;margin:6px 8px}
+.sbox textarea{width:100%;box-sizing:border-box;padding:10px;background:#0b0b0d;color:#fff;border:1px solid #2c2c31;border-radius:8px;font:inherit;font-size:16px}
+.cmini .mfoot{gap:2px}
+
+
+#lhchat li.reply{flex-wrap:wrap;row-gap:2px;background:#171109;box-shadow:inset 3px 0 0 #c9872c}
+#lhchat li.reply:hover{background:#1f170c}
+#lhchat li.reply .quote{display:flex;align-items:center;gap:5px;flex:0 0 100%;min-width:0;margin:0;padding:0;border:0;font-size:13px;line-height:18px;color:#c4c5ca}
+#lhchat .quote i{position:relative;flex:none;width:42px;height:18px;margin-right:9px}
+#lhchat .quote i::before{content:"";position:absolute;left:20px;right:-5px;top:8px;bottom:-2px;border:solid #4e5058;border-width:2px 0 0 2px;border-top-left-radius:7px}
+#lhchat .quote .mini{flex:none;width:16px;height:16px;border-radius:50%;background:#2c2c31;display:grid;place-items:center;font-size:10px;font-weight:700}
+#lhchat .quote b{flex:none;max-width:40%;overflow:hidden;text-overflow:ellipsis}
+#lhchat .quote .qt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lhchat .quote:hover .qt{color:#fff}

@@ -14,3 +14,7 @@ lalu buka http://localhost:8000 (diperlukan agar video YouTube bisa diputar di d
 - `assets/images/`, `assets/fonts/` : gambar dan font
 
 Catatan: font dan ikon mask tetap tertanam di CSS karena browser memblokirnya saat halaman dibuka langsung dari file.
+
+## Chat dan panggilan
+`js/chat.js` memakai `/api/chat` dan `js/call.js` memakai `/api/call`. Kode server tersebut tidak ada di proyek ini.
+`js/demo-data.js` menggantinya dengan data contoh jika domain bukan `lighthouseic.pages.dev`.
