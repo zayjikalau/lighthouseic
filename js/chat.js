@@ -10,7 +10,7 @@ function toHex(){return'#'+[5,3,1].map(function(n){var k=(n+H/60)%6;return('0'+M
 function fromHex(c){var n=parseInt(c.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,x=Math.max(r,g,b),d=x-Math.min(r,g,b);V=x;S=x?d/x:0;
 if(d)H=60*(x===r?((g-b)/d+6)%6:x===g?(b-r)/d+2:(r-g)/d+4)}
 function show(c){color=c;save('lh-chat-color',c);sv.style.backgroundColor='hsl('+H+',100%,50%)';dot.style.left=S*100+'%';dot.style.top=(1-V)*100+'%';hue.value=Math.round(H);
-if(document.activeElement!==hex)hex.value=c.slice(1);list.querySelectorAll('li .av,li>div>b').forEach(function(e){e.style.color=c})}
+if(document.activeElement!==hex)hex.value=c.slice(1);}
 function setColor(c){fromHex(c);show(c)}
 function fromSv(){show(toHex())}
 function point(e){var r=sv.getBoundingClientRect();S=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));V=1-Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));fromSv()}
@@ -28,8 +28,18 @@ function panel(box,btn){var open=box.hidden;set.hidden=emo.hidden=menu.hidden=sh
 gear.addEventListener('click',function(){panel(set,gear)});
 smile.addEventListener('click',function(){panel(emo,smile)});
 '😀 😂 🤣 😊 😍 😎 🤔 😅 😭 😡 🥲 😴 👍 👎 🙏 👏 🔥 ❤️ 💀 🎉 🎮 ⚔️ 🏆 👀'.split(' ').forEach(function(c){var b=add('button',null,c);b.type='button';b.addEventListener('click',function(){msg.setRangeText(c,msg.selectionStart,msg.selectionEnd,'end');msg.focus()});emo.appendChild(b)});
-function post(x){x.t=Date.now();log.push(x);log=log.slice(-200);draw();note.textContent='';
-try{localStorage.setItem('lh-chat',JSON.stringify(log))}catch(e){note.textContent='Browser storage is full or blocked, so this will be lost on reload.'}}
+var API='/api/chat',lastId=0,busy=false,mine={};
+log.forEach(function(m){if(m.id&&m.mine)mine[m.id]=m.mine});log=[];
+function pull(){if(busy)return Promise.resolve();busy=true;
+return fetch(API+'?after='+lastId,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
+if(note.textContent==='Chat server is unreachable.')note.textContent='';
+if(!a.length)return;a.forEach(function(m){if(mine[m.id])m.mine=mine[m.id];log.push(m);lastId=m.id});log=log.slice(-100);draw()
+}).catch(function(){note.textContent='Chat server is unreachable.'}).then(function(){busy=false})}
+function post(x){x.n=nick.value.trim()||'Guest';x.c=color;var s=JSON.stringify(x);
+if(s.length>1000000){note.textContent='Too large to send (about 700 KB max).';return}
+note.textContent='';fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:s}).then(function(r){if(!r.ok)throw 0;return pull()}).catch(function(){note.textContent='Message was not sent. Try again.';if(x.m&&!msg.value)msg.value=x.m})}
+setInterval(function(){if(root.classList.contains('open')&&!document.hidden)pull()},3000);
+tab.addEventListener('click',function(){pull()});pull();
 function sendImage(f){if(!f||f.type.indexOf('image/')!==0)return;var url=URL.createObjectURL(f),im=new Image();
 im.onload=function(){var k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);post({img:c.toDataURL('image/webp',.8)})};
 im.onerror=function(){URL.revokeObjectURL(url);note.textContent='That image could not be opened.'};im.src=url}
@@ -40,7 +50,7 @@ function add(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=nul
 function draw(){list.textContent='';
 if(!log.length)list.appendChild(add('li','empty','No messages yet. Say hello!'));
 log.forEach(function(m){var li=add('li'),body=add('div'),d=new Date(m.t);
-var name=nick.value.trim()||'Guest',b=add('b',null,name),av=add('span','av',name.charAt(0).toUpperCase());b.style.color=av.style.color=color;
+var name=m.n||'Guest',b=add('b',null,name),av=add('span','av',name.charAt(0).toUpperCase());b.style.color=av.style.color=m.c||'#ffffff';
 body.appendChild(b);body.appendChild(add('time',null,(d.toDateString()===new Date().toDateString()?'':d.getDate()+'/'+(d.getMonth()+1)+' ')+('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2)));
 if(m.m)body.appendChild(add('div',null,m.m));
 if(m.img){var im=new Image();im.alt='Image from '+name;im.onload=function(){list.scrollTop=list.scrollHeight};im.src=m.img;body.appendChild(im)}
