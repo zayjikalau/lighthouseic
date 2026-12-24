@@ -113,10 +113,11 @@ var slantsBox=document.querySelector('.slants');slantsBox.addEventListener('clic
 /* Galeri foto per season */
 (function(){var pic=document.querySelector('.rv-pic');
 function show(name){var old=pic.querySelector('.mos');if(old)old.remove();var list=REALM_GALLERY[name];pic.classList.toggle('has-mos',!!list);if(!list)return;
-var m=el('div','mos'),grid=el('div','mos-grid'),shapes=['3/4','4/5','1/1','2/3','4/5','3/4'];
+var m=el('div','mos'),grid=el('div','mos-grid'),grow=[5,4,6,4,6,5],cols=[];
+for(var c=0;c<(list.length<=4?2:3);c++)cols.push(grid.appendChild(el('div','mos-col')));
 list.forEach(function(src,i){var b=el('button'),im=new Image();b.type='button';b.setAttribute('aria-label','Perbesar '+name+' foto '+(i+1));
-im.src=src;im.alt='';im.style.aspectRatio=shapes[i%shapes.length];b.appendChild(im);
-b.addEventListener('click',function(){openLightbox(list,i,name)});grid.appendChild(b)});m.appendChild(grid);pic.appendChild(m)}
+im.src=src;im.alt='';b.style.flexGrow=grow[i%grow.length];b.appendChild(im);
+b.addEventListener('click',function(){openLightbox(list,i,name)});cols[i%cols.length].appendChild(b)});m.appendChild(grid);pic.appendChild(m)}
 document.querySelectorAll('.rv-item').forEach(function(a){a.querySelector('button').addEventListener('click',function(){show(a.classList.contains('on')?a.querySelector('.rv-big').textContent:'')})})})();
 
 /* Tombol Realm membesar lalu memudar, daftar season naik dari bawah */
