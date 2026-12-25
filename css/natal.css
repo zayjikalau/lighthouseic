@@ -1,7 +1,0 @@
-/* Dipakai js/natal.js (hanya saat Natal) */
-.snow-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150}
-.snow-host{position:relative}
-snow-cap{position:absolute;left:0;right:0;top:0;height:24px;pointer-events:none;z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='24'%3E%3Cpath fill='%23fff' d='M0 0H160V10C152 10 150 18 144 18S138 9 128 9S116 14 104 13S94 8 84 9S78 22 72 22S66 11 56 11S44 16 34 14S24 7 16 9S6 12 0 10Z'/%3E%3C/svg%3E") repeat-x 0 0/160px 24px}
-snow-cap.small{height:10px;top:-3px;left:8px;right:8px;border-radius:8px;background-size:66px 10px}
-.snow-floor{position:relative;padding-bottom:96px}
-snow-drift{position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='64' preserveAspectRatio='none'%3E%3Cpath fill='%23dbe6f5' d='M0 34C40 10 90 12 130 30S220 40 270 18S370 8 410 28S460 40 480 34V64H0Z'/%3E%3Cpath fill='%23fff' d='M0 48C50 30 100 34 150 46S250 54 300 38S400 30 480 48V64H0Z'/%3E%3C/svg%3E") repeat-x left bottom/480px 64px}

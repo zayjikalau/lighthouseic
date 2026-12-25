@@ -17,7 +17,15 @@
 <link rel="stylesheet" href="css/chat.css">
 <link rel="stylesheet" href="css/events-background.css">
 <link rel="stylesheet" href="css/lightbox.css">
-<link rel="stylesheet" href="css/natal.css">
+<style>
+/* Dipakai js/natal.js (hanya saat Natal) */
+.snow-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150}
+.snow-host{position:relative}
+snow-cap{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:4}
+snow-cap svg{position:absolute;left:0;display:block;overflow:visible;filter:drop-shadow(0 2px 1px rgba(90,125,175,.55))}
+.snow-floor{position:relative;padding-bottom:96px}
+snow-drift{position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='64' preserveAspectRatio='none'%3E%3Cpath fill='%23dbe6f5' d='M0 34C40 10 90 12 130 30S220 40 270 18S370 8 410 28S460 40 480 34V64H0Z'/%3E%3Cpath fill='%23fff' d='M0 48C50 30 100 34 150 46S250 54 300 38S400 30 480 48V64H0Z'/%3E%3C/svg%3E") no-repeat left bottom/100% 64px}
+</style>
 <link rel="stylesheet" href="css/chat-call.css">
 </head>
 <body>
@@ -310,7 +318,46 @@
 <script src="js/data/hltv.js"></script>
 <script src="js/data/realm-gallery.js"></script>
 <script src="js/lightbox.js"></script>
-<script src="js/natal.js"></script>
+<script>
+/* Salju Natal: hanya aktif tanggal 25 Desember (waktu perangkat). Untuk pratinjau, tambahkan ?natal di alamat. */
+(function(){
+var preview=window.LH_NATAL||/[?&]natal\b/.test(location.search),on=false,cv,cx,raf,flakes=[],w,h,last=0;
+var calm=matchMedia('(prefers-reduced-motion:reduce)');
+var TARGETS='.tile,.evx,.ev,#memberbtn,.evx button';
+function today(){var d=new Date();return d.getMonth()===11&&d.getDate()===25}
+function flake(y){return{x:Math.random()*w,y:y,r:1.5+Math.random()*3,v:(25+Math.random()*45)*(calm.matches?.4:1),p:Math.random()*6.28}}
+function size(){var r=devicePixelRatio||1;w=innerWidth;h=innerHeight;cv.width=w*r;cv.height=h*r;cx.setTransform(r,0,0,r,0,0);
+flakes=[];for(var i=0,m=Math.min(320,Math.round(w/(calm.matches?16:6)));i<m;i++)flakes.push(flake(Math.random()*h))}
+function tick(t){var s=Math.min(.05,(t-last)/1000||0);last=t;cx.clearRect(0,0,w,h);cx.fillStyle='rgba(255,255,255,.85)';cx.beginPath();
+flakes.forEach(function(f,i){f.y+=f.v*s;f.p+=s;f.x+=Math.sin(f.p)*12*s;if(f.y>h+4)flakes[i]=flake(-4);cx.moveTo(f.x+f.r,f.y);cx.arc(f.x,f.y,f.r,0,7)});
+cx.fill();raf=requestAnimationFrame(tick)}
+/* salju digambar sesuai ukuran dan sudut membulat tiap tombol/panel */
+function shape(el){var c=el.querySelector(':scope>snow-cap'),w=el.offsetWidth,h=el.offsetHeight;if(!c||!w||!h)return;
+var cs=getComputedStyle(el),R=Math.min(parseFloat(cs.borderTopLeftRadius)||0,h/2,w/2),btn=el.id==='memberbtn'||el.matches('.evx button');
+var clip=cs.overflow!=='visible',L=clip?0:btn?6:9,D=btn?6:12,x0=clip?0:R*.12,x1=w-x0,top=[],bot=[],gap=btn?34:105;
+function edge(x){var k=Math.min(x,w-x);return k<R?R-Math.sqrt(R*R-(R-k)*(R-k)):0}
+for(var i=0,N=Math.ceil((x1-x0)/2);i<=N;i++){var x=x0+(x1-x0)*i/N,t=clip?1:Math.sqrt(Math.max(0,Math.min(1,Math.min(x-x0,x1-x)/(btn?14:30))));
+var lift=L*t*(1+.22*Math.sin(x/(btn?7:19))+.14*Math.sin(x/(btn?3.6:8)+2)),drip=0;
+for(var j=0,p=gap*.45;p<w;j++,p+=gap*(.8+.45*((j*7)%5)/4)){var q=(x-p)/(btn?3.5:6);drip+=Math.exp(-q*q)*D*(.45+.55*((j*3)%4)/3)}
+var depth=t*(D*.55+1.5*Math.sin(x/11+1)+drip);
+top.push(x.toFixed(1)+' '+(edge(x)-lift+L*2).toFixed(1));bot.push(x.toFixed(1)+' '+(edge(x)+depth+L*2).toFixed(1))}
+var H=Math.ceil(R+D*2.5+L*3);
+c.innerHTML='<svg width="'+w+'" height="'+H+'" viewBox="0 0 '+w+' '+H+'" style="top:'+(-L*2-(parseFloat(cs.borderTopWidth)||0))+'px"><path fill="#fff" d="M'+top.join('L')+'L'+bot.reverse().join('L')+'Z"/></svg>'}
+var ro=window.ResizeObserver&&new ResizeObserver(function(list){list.forEach(function(e){shape(e.target)})});
+function start(){on=true;
+[].forEach.call(document.querySelectorAll(TARGETS),function(el){var c=document.createElement('snow-cap');
+c.setAttribute('aria-hidden','true');if(getComputedStyle(el).position==='static')el.classList.add('snow-host');el.appendChild(c);shape(el);if(ro)ro.observe(el)});
+var f=document.querySelector('footer'),g=document.createElement('snow-drift');g.setAttribute('aria-hidden','true');f.classList.add('snow-floor');f.appendChild(g);
+cv=document.createElement('canvas');cv.className='snow-sky';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);cx=cv.getContext('2d');
+size();addEventListener('resize',size);raf=requestAnimationFrame(tick)}
+function stop(){on=false;if(ro)ro.disconnect();cancelAnimationFrame(raf);removeEventListener('resize',size);
+[].forEach.call(document.querySelectorAll('snow-cap,snow-drift,.snow-sky'),function(x){x.remove()});
+[].forEach.call(document.querySelectorAll('.snow-host,.snow-floor'),function(x){x.classList.remove('snow-host','snow-floor')})}
+function check(){var want=(preview||today())&&merch.hidden;if(want!==on)want?start():stop()}
+/* tanpa salju di halaman Merch */
+var merch=document.getElementById('merch-view');new MutationObserver(check).observe(merch,{attributes:true,attributeFilter:['hidden']});
+check();setInterval(check,60000)})();
+</script>
 <script src="js/main.js"></script>
 <script src="js/video.js"></script>
 <script src="js/page-transitions.js"></script>
