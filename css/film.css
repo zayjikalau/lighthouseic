@@ -1,0 +1,28 @@
+/* Preview Events: roll film hitam putih, miring dan bertumpuk */
+.fm-film{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;justify-content:center;gap:2px;transform:translate(-50%,-50%) rotate(-13deg)}
+.fm-strip{display:flex;justify-content:center;flex:none;will-change:transform}
+.fm-reel{position:relative;display:flex;flex:none;gap:6px;padding:24px 3px;background:#1b1b1b}
+.fm-reel::before,.fm-reel::after{content:"";position:absolute;left:0;right:0;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='11'%3E%3Crect x='4' width='10' height='11' rx='2.5' fill='%23050505'/%3E%3C/svg%3E") repeat-x}
+.fm-reel::before{top:2px}
+.fm-reel::after{bottom:2px}
+.fm-frame{position:relative;flex:none}
+.has-film .fm-frame img{display:block;width:100%;height:100%;margin:0;aspect-ratio:auto;flex:none;object-fit:cover;border-radius:1px;filter:grayscale(1) contrast(1.22) brightness(.98)}
+.fm-frame::before,.fm-frame::after{position:absolute;font:700 8px/10px Arial,Helvetica,sans-serif;letter-spacing:.6px;color:#e8e8e8;white-space:nowrap}
+.fm-frame::before{content:attr(data-top);left:45%;bottom:calc(100% + 1px)}
+.fm-frame::after{content:attr(data-n);left:8px;top:calc(100% + 1px)}
+#events .evbg.has-film{display:block;padding:0;background:#050505}
+#events .evbg.has-film::after{background:linear-gradient(to top right,rgba(0,0,0,.88),rgba(0,0,0,.15) 55%,transparent)}
+/* Kartu di tab Events: film memenuhi kartu, sama seperti panel beranda, tanpa geser */
+.evx.mt-card{position:relative;height:440px}
+.evx.mt-card.r{justify-content:flex-end}
+.evx.mt-card:not(.r){justify-content:flex-start}
+.evx.mt-card>.mt-prev.has-film{position:absolute;inset:0;margin:0;display:block;overflow:hidden;aspect-ratio:auto;border-radius:0;background:#050505}
+.evx.mt-card>.mt-prev.has-film::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgba(0,0,0,.92),rgba(0,0,0,.82) 42%,transparent 72%)}
+.evx.mt-card.r>.mt-prev.has-film::after{transform:scaleX(-1)}
+.evx.mt-card>div{position:relative;z-index:2}
+@media (max-width:760px){.evx.mt-card,.evx.mt-card.r{justify-content:flex-end}.evx.mt-card>.mt-prev.has-film::after,.evx.mt-card.r>.mt-prev.has-film::after{transform:none;background:linear-gradient(to top,rgba(0,0,0,.95),transparent 75%)}}
+/* Grain di film, goresan tegak lurus di atas panel */
+.has-film .fm-film::before{content:"";position:absolute;inset:-12px;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.13;animation:fm-grain .6s steps(4) infinite}
+#events .evbg.has-film::before,.mt-prev.has-film::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' stroke='%23fff'%3E%3Cpath stroke-width='.8' d='M47 0v300M231 60v150M356 0v70M300 180v120'/%3E%3C/svg%3E");opacity:.22;animation:fm-scratch 1.2s steps(1) infinite}
+@keyframes fm-grain{25%{transform:translate(5px,-4px)}50%{transform:translate(-6px,3px)}75%{transform:translate(3px,6px)}}
+@keyframes fm-scratch{0%{background-position:0 0}25%{background-position:137px 0}50%{background-position:290px 0}75%{background-position:71px 0}}

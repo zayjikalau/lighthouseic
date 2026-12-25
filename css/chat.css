@@ -433,3 +433,8 @@
 #lhchat form .msg:placeholder-shown ~ .kirim{display:none}
 #lhchat .tray:not([hidden]) ~ form .msg:placeholder-shown ~ .kirim{display:grid}
 }
+
+/* Chat slide handle */
+#lhchat .tab{width:30px;height:112px;margin-top:-56px;border-radius:18px 0 0 18px;background:rgba(88,88,90,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#lhchat .tab:hover{background:rgba(112,112,115,.95)}
+#lhchat .tab svg{display:block;margin:auto;width:13px;height:32px}

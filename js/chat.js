@@ -211,7 +211,7 @@ if(!vis.length)list.appendChild(add('li','empty','No messages yet. Say hello!'))
 var prev=null;vis.forEach(function(m){var p=parse(m),li=add('li'),body=add('div'),d=new Date(m.t);
 var name=m.n||'Guest',b=add('b',null,name),av=add('span','av',name.charAt(0).toUpperCase());b.style.color=av.style.color=m.c||'#ffffff';
 if(p.k==='re'){var o=log.filter(function(x){return String(x.id)===p.v})[0],q=add('button','quote');q.type='button';q.appendChild(add('i'));li.classList.add('reply');
-if(o){var on=o.n||'Guest',mi=add('span','mini',on.charAt(0).toUpperCase()),who=add('b',null,'@'+on);mi.style.color=who.style.color=o.c||'#ffffff';q.appendChild(mi);q.appendChild(who);q.appendChild(add('span','qt',snip(o)))}else q.appendChild(add('span','qt','Original message was deleted'));
+if(o){if(o.own&&!m.own)li.classList.add('tagged');var on=o.n||'Guest',mi=add('span','mini',on.charAt(0).toUpperCase()),who=add('b',null,'@'+on);mi.style.color=who.style.color=o.c||'#ffffff';q.appendChild(mi);q.appendChild(who);q.appendChild(add('span','qt',snip(o)))}else q.appendChild(add('span','qt','Original message was deleted'));
 q.addEventListener('click',function(){var t=list.querySelector('li[data-id="'+p.v+'"]');if(!t)return;t.scrollIntoView({block:'center',behavior:'smooth'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')});li.appendChild(q)}
 body.appendChild(b);body.appendChild(add('time',null,(d.toDateString()===new Date().toDateString()?'':d.getDate()+'/'+(d.getMonth()+1)+' ')+('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2)));
 if(m.id)li.dataset.id=m.id;
