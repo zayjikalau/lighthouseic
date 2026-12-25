@@ -347,3 +347,6 @@ if(!t||o.length<2){q('.er').textContent='Add a question and at least two answers
 post({q:t,o:o,multi:q('[type=checkbox]').checked,end:Date.now()+q('select').value*36e5,mine:null});dlg.close()});
 draw();setColor(color);
 })();
+
+/* ketuk tombol kirim tanpa menutup keyboard HP */
+(function(){var b=document.querySelector('#lhchat form .kirim');if(b)b.addEventListener('pointerdown',function(e){e.preventDefault()})})();

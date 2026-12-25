@@ -420,3 +420,11 @@
 #lhchat form .ic{width:34px}
 #lhchat .msg{padding-inline:4px}
 #lhchat .msg::placeholder{font-size:14px}
+
+/* tombol kirim, khusus HP */
+#lhchat form .kirim{display:none}
+@media (max-width:700px){
+#lhchat form .kirim{display:grid;background:#fff;color:#111214}
+#lhchat form .kirim svg{fill:currentColor}
+#lhchat form .kirim svg path{stroke-width:1.4}
+}
