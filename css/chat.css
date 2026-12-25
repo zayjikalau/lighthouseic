@@ -428,3 +428,8 @@
 #lhchat form .kirim svg{fill:currentColor}
 #lhchat form .kirim svg path{stroke-width:1.4}
 }
+/* tombol kirim hilang saat kolom kosong; tetap ada kalau ada lampiran */
+@media (max-width:700px){
+#lhchat form .msg:placeholder-shown ~ .kirim{display:none}
+#lhchat .tray:not([hidden]) ~ form .msg:placeholder-shown ~ .kirim{display:grid}
+}
