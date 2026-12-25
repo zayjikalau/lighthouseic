@@ -209,7 +209,6 @@ addEventListener('resize',function(){if(last&&!anim){var a=tabFor(last);if(a&&a.
 (function(){
 var pics=[];['cs2','minecraft'].forEach(function(k){ROSTERS[k].forEach(function(p){if(p.photo&&pics.indexOf(p.photo)<0)pics.push(p.photo)})});
 var m=document.getElementById('mosaic');for(var i=0;i<10;i++){var t=el('span');if(pics.length)t.style.backgroundImage='url("'+pics[i%pics.length]+'")';m.appendChild(t)}
-pics.slice(-3).forEach(function(u){var im=new Image();im.src=u;im.alt='';document.getElementById('squad').appendChild(im)});
 var intro=document.getElementById('intro');if(location.hash&&location.hash!=='#top'){intro.remove()}else{intro.onclick=function(){intro.remove()}}
 var info={music:['Listen','Music','Bring a track, play it for everyone.',['Listening Sessions','Playlists']],
 movies:['Watch','Movies','One film, one room, lights off.',['Movie Nights','Watchlist']],

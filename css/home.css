@@ -29,7 +29,8 @@
 .disc{inset:40px 0 auto;margin:auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(#eef0f4 0 12%,#000 13% 16%,transparent 17%),repeating-radial-gradient(#0a0a0b 0 5px,#2b2b30 6px 7px)}
 .film{inset:50px 15% auto;height:200px;transform:rotate(-7deg);border-block:22px dashed #55565e;background:linear-gradient(135deg,#3a3b42,#1c1c20)}
 .squad{display:flex;justify-content:center;align-items:flex-start;padding-top:30px}
-.squad img{width:48%;margin:0 -9%;-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent)}
+.squad .who{position:relative;flex:none;width:48%;aspect-ratio:420/747;margin:0 -9%;-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent)}
+.squad .who img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0}
 #big{position:fixed;z-index:60;overflow:auto;background:#141417;border:1px solid #333;border-radius:18px;transition:all .5s cubic-bezier(.2,.8,.2,1)}
 #big .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 24px;opacity:0;transition:opacity .3s}
 #big.open .in{opacity:1}
@@ -79,3 +80,14 @@
 .rv-pic.idle .rv-show{opacity:1}
 .rv-pic.idle #rv-img,.rv-pic.idle .mos{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.rv-show,.rv-show img{transition:none}}
+
+.mosaic span{position:relative;overflow:hidden}
+.mosaic span img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.mosaic span img,.squad .who img{transition:opacity 1.2s ease}
+.mosaic span img.in,.mosaic span img.out,.squad .who img.in,.squad .who img.out{opacity:0}
+
+/* panel Movies: foto acak dengan fade */
+.reel{overflow:hidden}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.reel img.on{opacity:1}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.2) 45%,rgba(0,0,0,.88))}

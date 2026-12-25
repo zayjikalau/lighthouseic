@@ -15,6 +15,7 @@ function photos(){
 }
 var MH={"Suis":"su1sera","Minerva":"Magcheron","Wattzitomoya":"Dayqi","aimac":"Aimloss","Judas":"Judas","Razhe":"ranggaoke402","Mekumo":"Mekumo4k","Joava":"J0ava"};
 var STS={"ranggaoke402":"ranggaoke402","J0ava":"J0ava","Aimlo5s":"Aimloss","su1sera":"su1sera","Tinybingles":"Bobra"};
+window.memberPhotos=function(){var P=photos();return ORDER.map(function(o){return P[o[2]]}).filter(function(p,i,a){return p&&a.indexOf(p)===i})};
 function games(key){
  var g=[],mc=false,cs=false;
  Object.keys(MC).forEach(function(n){if(MC[n]===key)mc=true});

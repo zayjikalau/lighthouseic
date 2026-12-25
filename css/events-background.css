@@ -1,5 +1,10 @@
 #events .evbg{position:absolute;inset:0;display:flex;gap:12px;padding:0 12px;overflow:hidden}
-#events .evbg>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
-#events .evbg img{width:100%;min-height:0;flex-basis:0;object-fit:cover;object-position:50% 30%;border-radius:18px}
+#events .evbg>span{flex:1;min-width:0}
+#events .evbg i{display:flex;flex-direction:column;animation:evup linear infinite;will-change:transform}
+#events .evbg i.down{animation-name:evdown}
+@keyframes evup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes evdown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#events .evbg i{animation:none}}
+#events .evbg img{display:block;width:100%;flex:none;aspect-ratio:4/5;margin-bottom:12px;object-fit:cover;object-position:50% 30%;border-radius:18px}
 #events .evbg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(0,0,0,.9),rgba(0,0,0,.35) 60%,rgba(0,0,0,.2))}
-@media (max-width:700px){#events .evbg{gap:8px;padding:0 8px}#events .evbg>span{gap:8px}#events .evbg>span:nth-child(n+4){display:none}#events .evbg img{border-radius:12px}}
+@media (max-width:700px){#events .evbg{gap:8px;padding:0 8px}#events .evbg>span:nth-child(n+4){display:none}#events .evbg img{margin-bottom:8px;border-radius:12px}}
