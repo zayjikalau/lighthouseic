@@ -114,3 +114,4 @@
 .gsv{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .sgear .gsv{display:block;margin:auto}
 b>.gsv{width:16px;height:16px;margin:-2px 6px 0 0}
+#lhchat .gsv,.cmini .gsv,.pm .gsv,.gsv{fill:currentColor!important;stroke:none!important}
