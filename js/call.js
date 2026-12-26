@@ -130,7 +130,8 @@ function closePop(){pop.hidden=sub.hidden=true;popBy=null;cancelAnimationFrame(r
 function row(box,label,note,cls,fn){var b=el('button',cls),t=el('span');b.type='button';t.appendChild(el('b',null,label));if(note)t.appendChild(el('small',null,note));b.appendChild(t);b.appendChild(el('i'));b.addEventListener('click',function(e){e.stopPropagation();fn(b)});box.appendChild(b);return b}
 function check(box,label,on,fn){row(box,label,'','ck'+(on?' sel':''),function(b){fn(b.classList.toggle('sel'));store()})}
 function radios(box,items,cur,fn){items.forEach(function(x){row(box,x[1],x[2],'rd'+(x[0]===cur?' sel':''),function(){fn(x[0]);store()})})}
-function flyout(box,label,note,fill){row(box,label,note,'go',function(b){sub.textContent='';fill(sub);sub.hidden=false;place(sub,b,true)})}
+function flyout(box,label,note,fill){var gi=label.indexOf('⚙ ')===0;var r=row(box,gi?label.slice(2):label,note,'go',function(b){sub.textContent='';fill(sub);sub.hidden=false;place(sub,b,true)});if(gi)r.firstChild.firstChild.insertAdjacentHTML('afterbegin',gsvg())}
+function gsvg(){return'<svg class="gsv" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8 12a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>'}
 function slider(label,val,fn){var l=el('label',null,label),i=el('input');i.type='range';i.min=0;i.max=100;i.value=val;i.addEventListener('input',function(){fn(+i.value);store()});l.appendChild(i);pop.appendChild(l)}
 function place(box,by,side){var a=by.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,x=side?a.right+8:a.left+a.width/2-w/2,y=side?a.top-8:a.top-h-10;
 if(side&&x+w>innerWidth-8)x=a.left-w-8;box.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+'px';box.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+'px'}
@@ -172,7 +173,7 @@ tab('Applications',function(){card('Choose a window','Your browser will list you
 tab('Entire Screen',function(){card('Share entire screen','Pick which monitor to show',function(){capture('monitor')})});
 tab('Devices',function(){navigator.mediaDevices.enumerateDevices().then(function(d){var l=d.filter(function(x){return x.kind==='videoinput'});if(!l.length)body.appendChild(el('p',null,'No camera or capture card found.'));l.forEach(function(x,i){card(x.label||'Device '+(i+1),'Camera or capture card',function(){closeShare();begin(media({video:x.deviceId?{deviceId:{exact:x.deviceId}}:true}))})})})});
 var q=el('div','seg');[['SD',false],['HD',true]].forEach(function(x){var b=el('button',S.hd===x[1]?'sel':'',x[0]);b.type='button';b.addEventListener('click',function(){S.hd=x[1];S.mode='game';store();info.textContent=modeText();[].forEach.call(q.children,function(c){c.classList.toggle('sel',c===b)})});q.appendChild(b)});
-var g=el('button','sgear','⚙');g.type='button';g.setAttribute('aria-label','Stream settings');g.addEventListener('click',function(e){e.stopPropagation();openPop(g,streamMenu)});
+var g=el('button','sgear');g.innerHTML=gsvg();g.type='button';g.setAttribute('aria-label','Stream settings');g.addEventListener('click',function(e){e.stopPropagation();openPop(g,streamMenu)});
 info.textContent=modeText();foot.appendChild(info);foot.appendChild(q);foot.appendChild(g)}
 function preCam(){var box=dialog_(),v=el('video'),x=el('button','scard','Close preview');v.autoplay=v.playsInline=v.muted=true;if(S.mirror)v.style.transform='scaleX(-1)';x.type='button';x.addEventListener('click',closeShare);box.appendChild(v);box.appendChild(x);
 media({video:camC()}).then(function(s){if(!v.isConnected){s.getTracks().forEach(function(t){t.stop()});return}pv=s;v.srcObject=s}).catch(function(){box.insertBefore(el('p',null,'Camera access was not allowed.'),x)})}
@@ -185,7 +186,7 @@ document.addEventListener('click',function(e){if(!pop.contains(e.target)&&!sub.c
 /* ---- menu stream di pop up ---- */
 function ico(d){return'<svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'}
 var MON='M3 4h18v13H3zM8 21h8M12 17v4',XS=MON+'M9 7.500l6 6M15 7.500l-6 6',
-GEAR='M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2';
+GEAR='M8.8 12a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1';
 function stopStream(){closePop();stop('screen');refresh()}
 var mGear=button('','Stream options','screen',function(){openPop(mGear,miniMenu)}),mStop=button('','Stop streaming','screen',stopStream);
 mGear.innerHTML=ico(GEAR);mStop.innerHTML=ico(XS);mGear.hidden=mStop.hidden=true;

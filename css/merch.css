@@ -173,3 +173,8 @@ dialog.mzoom::backdrop{background:rgba(0,0,0,.85)}
 .evx>div{flex:none;width:38%;max-width:none}
 .evx:not(.r)>.mt-prev{order:2}
 @media (max-width:760px){.evx>div{width:100%}.evx:not(.r)>.mt-prev{order:0}}
+
+/* Merch panel background */
+#merch.tile>i.art.beam2{inset:0;transform:none;opacity:1;filter:none;animation:none;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 45%),url("../assets/images/ui/merch-bg.webp") left center/cover no-repeat}
+#merch.tile>i.art.beam2::before,#merch.tile>i.art.beam2::after{content:none}
+@media (min-width:900px){#merch.tile{padding-left:max(190px,17%)}}
